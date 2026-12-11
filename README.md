@@ -33,7 +33,7 @@ node scripts/prepare-photos.mjs   # recadre la photo du tisserand (après un nou
 
 ## À compléter par le porteur du projet
 
-1. **Formulaire :** créer une clé gratuite sur web3forms.com avec l'adresse de Kanvo, puis la coller dans `form.web3formsKey` (`src/site.config.ts`). Tant qu'elle est vide, le formulaire est affiché mais désactivé, avec un renvoi vers WhatsApp et l'e-mail.
+1. **Formulaire :** actif depuis le 2026-12-11 (clé Web3Forms liée à contact.kanvostudio@gmail.com, dans `form.web3formsKey` de `src/site.config.ts`). Cette clé est publique par conception. Si le domaine change, mettre à jour l'adresse du site dans le compte Web3Forms.
 2. **Mentions légales :** statut juridique, numéros d'immatriculation et hébergeur dans `src/pages/confidentialite.astro` (aucun numéro n'est inventé).
 3. **Places client fondateur :** `founder.places` dans `src/data/offer.ts`, à mettre à jour à chaque signature (comme dans `01_marque/offre.md`).
 4. **Délais de réponse :** aucun délai n'est promis sur le site. S'il y en a un à annoncer (par exemple « réponse sous 24 h »), le valider puis l'ajouter à la page Contact.

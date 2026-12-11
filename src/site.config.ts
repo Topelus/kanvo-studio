@@ -43,7 +43,7 @@ export const site = {
 
   /** Formulaire : clé Web3Forms liée à contact.kanvostudio@gmail.com. Vide = formulaire inactif. */
   form: {
-    web3formsKey: '',
+    web3formsKey: 'c1062ccb-64d0-4eb2-81f5-9c87987d1e9a', // clé publique Web3Forms (contact.kanvostudio@gmail.com), visible dans la page par conception
   },
 
   social: {
