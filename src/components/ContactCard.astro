@@ -1,0 +1,46 @@
+---
+/**
+ * Carte de contact finale (photo de fils voilée d'indigo + rangée de pastilles).
+ * Placée en bas de chaque page. Le message WhatsApp peut changer selon la page.
+ */
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { site } from '../site.config';
+import { whatsappLink } from '../i18n/ui';
+import photoFils from '../assets/photos/contact-fils.jpg';
+
+interface Props { title?: string; text?: string; message?: string; id?: string }
+const {
+  title = 'Parlons de votre site',
+  text = 'Écrivez-nous sur WhatsApp avec le nom de votre structure et votre ville : vous recevez votre audit gratuit, sans engagement.',
+  message,
+  id = 'contact-card-title',
+} = Astro.props;
+---
+<section class="wrap section--tight" aria-labelledby={id}>
+  <div class="photo-card contact-card">
+    <Image src={photoFils} alt="" widths={[600, 1000, 1600]} sizes="100vw" />
+    <h2 id={id} class="display">{title}</h2>
+    <p>{text}</p>
+    <ul class="pill-row contact-card__pills">
+      <li><a class="pill pill--accent pill--lg" href={whatsappLink(message)} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a></li>
+      <li><a class="pill pill--ghost pill--lg" href={`mailto:${site.contact.email}?subject=${encodeURIComponent('Demande d’audit gratuit')}`}><Icon name="mail" /> E-mail</a></li>
+      <li><a class="pill pill--ghost pill--lg" href={`tel:${site.contact.phone}`}><Icon name="phone" /> {site.contact.phoneDisplay}</a></li>
+    </ul>
+    <p class="contact-card__meta">Kanvo Studio · Cotonou, Bénin</p>
+  </div>
+</section>
+
+<style>
+  .contact-card {
+    display: grid; justify-items: center; text-align: center; gap: 1rem;
+    padding: clamp(2.5rem, 1.5rem + 5vw, 5.5rem) clamp(1.25rem, 1rem + 2vw, 3rem) clamp(1.75rem, 1rem + 2vw, 2.5rem);
+    border-radius: var(--radius-big);
+  }
+  .contact-card::before { background: rgb(31 42 68 / 0.62); }
+  .contact-card .display { color: var(--color-on-primary); }
+  .contact-card > p { max-width: 34rem; color: var(--color-on-primary); }
+  .contact-card__pills { list-style: none; justify-content: center; margin-top: 0.75rem; }
+  .contact-card__meta { font-size: var(--fs-tag); color: var(--color-on-primary-muted) !important; margin-top: 0.5rem; }
+  @media (max-width: 30rem) { .contact-card__pills li { flex: 1 1 100%; } .contact-card__pills .pill { width: 100%; } }
+</style>

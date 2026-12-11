@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroCard from '../components/HeroCard.astro';
+import { routes, whatsappLink } from '../i18n/ui';
+---
+<BaseLayout title="Merci" description="Votre demande est bien arrivée." noindex>
+  <HeroCard>
+    <div class="ph">
+      <p class="kicker">Message envoyé</p>
+      <h1>Merci, c’est bien reçu</h1>
+      <p class="lead">Nous vous répondons sur WhatsApp ou par e-mail, puis nous vous envoyons votre fiche d’audit.</p>
+      <div class="pill-row">
+        <a class="pill pill--accent pill--lg" href={routes.realisations}>Voir les réalisations</a>
+        <a class="pill pill--ghost pill--lg" href={whatsappLink()} target="_blank" rel="noopener">Nous écrire sur WhatsApp</a>
+      </div>
+    </div>
+  </HeroCard>
+</BaseLayout>

@@ -1,0 +1,116 @@
+---
+/**
+ * Gabarit commun des 3 pages secteurs (/ecoles/, /structures-accompagnement/, /immobilier/).
+ * Le contenu vient de src/data/sectors.ts. Le slot par défaut s'insère avant les questions fréquentes
+ * (utilisé par la page SAE pour le partenariat).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroCard from './HeroCard.astro';
+import DemoShowcase from './DemoShowcase.astro';
+import ContactCard from './ContactCard.astro';
+import Icon from './Icon.astro';
+import { routes, whatsappLink, fcfa, nav } from '../i18n/ui';
+import { demos } from '../data/demos';
+import { founder } from '../data/offer';
+import type { Sector } from '../data/sectors';
+
+interface Props { sector: Sector }
+const { sector: s } = Astro.props;
+const demo = demos.find((d) => d.ref === s.demoRef)!;
+const [before, after] = s.statement.split('[]');
+const label = nav.find((n) => n.key === s.key)!.label;
+---
+<BaseLayout title={s.seoTitle} description={s.seoDescription} whatsappMessage={s.whatsapp} breadcrumb={[{ name: label, path: routes[s.key] }]}>
+  <HeroCard wide={s.photo} tall={s.photo}>
+    <div class="ph">
+      <p class="kicker">{s.kicker}</p>
+      <h1>{s.title}</h1>
+      <p class="lead">{s.lead}</p>
+      <div class="pill-row">
+        <a class="pill pill--accent pill--lg" href={whatsappLink(s.whatsapp)} target="_blank" rel="noopener"><Icon name="whatsapp" /> Demander mon audit gratuit</a>
+        <a class="pill pill--ghost pill--lg" href="#demo">Voir la démo</a>
+      </div>
+    </div>
+  </HeroCard>
+
+  <section class="wrap section--tight">
+    <p class="statement">{before}<span class="weave" aria-hidden="true"></span>{after}</p>
+  </section>
+
+  <section class="wrap section--tight" aria-labelledby="needs-title">
+    <h2 id="needs-title" class="block-title">{s.needsTitle}</h2>
+    <ol class="cards cards--4">
+      {s.needs.map((n, i) => (
+        <li class="card">
+          <span class="num" aria-hidden="true">{i + 1}</span>
+          <h3>{n.title}</h3>
+          <p>{n.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="demo" class="wrap section" aria-labelledby="demo-title">
+    <div class="split-head">
+      <h2 id="demo-title" class="display">La démo</h2>
+      <p>Un site complet, en ligne, construit pour une entreprise fictive de ce secteur. Ouvrez-le sur votre téléphone : c’est là que vos visiteurs le verront.</p>
+    </div>
+    <DemoShowcase demo={demo} headingLevel="h3" />
+  </section>
+
+  <section class="wrap section--tight" aria-labelledby="build-title">
+    <div class="build">
+      <div class="build__intro">
+        <h2 id="build-title" class="display">Ce que nous construisons</h2>
+        <p class="muted">Sur la base du Pack Présence : jusqu’à 5 pages, fiche Google, WhatsApp, domaine à votre nom et hébergement pour 1 an. Les options s’ajoutent selon vos besoins.</p>
+        <div class="price-card">
+          <p class="price-card__name">Pack Présence</p>
+          <p class="price-card__price">{fcfa(350000)}</p>
+          <p class="small"><span class="chip chip--accent">Client fondateur</span> {fcfa(founder.pack)} pour nos {founder.places} premiers clients</p>
+          <a class="link-arrow small" href={routes.offre}>Tous les prix et options <Icon name="arrow-up-right" /></a>
+        </div>
+      </div>
+      <ul class="build__list">
+        {s.build.map((b) => (
+          <li class="card">
+            <span>{b.text}</span>
+            {b.option ? <span class="chip">{b.option}</span> : <span class="chip chip--in">Inclus</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <slot />
+
+  <section class="wrap section--tight faq-wrap" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="block-title">Questions fréquentes</h2>
+    <div class="faq">
+      {s.faq.map((q) => (
+        <details>
+          <summary>{q.q}</summary>
+          <div><p>{q.a}</p></div>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <ContactCard message={s.whatsapp} />
+</BaseLayout>
+
+<style>
+  .block-title { margin-bottom: 1.25rem; }
+  .build { display: grid; gap: 1.5rem; }
+  @media (min-width: 60rem) { .build { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; align-items: start; } }
+  .build__intro { display: grid; gap: 1rem; }
+  .price-card { margin-top: 0.5rem; padding: 1.25rem; border-radius: var(--radius-card); background: var(--color-primary); color: var(--color-on-primary); display: grid; gap: 0.5rem; justify-items: start; }
+  .price-card__name { font-family: var(--font-heading); font-weight: 600; }
+  .price-card__price { font-family: var(--font-heading); font-weight: 700; font-size: clamp(2rem, 1.5rem + 1.8vw, 2.75rem); letter-spacing: -0.04em; line-height: 1; }
+  .price-card .small { color: var(--color-on-primary-muted); display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .price-card .link-arrow { color: var(--color-accent); }
+  .build__list { list-style: none; display: grid; gap: 0.5rem; }
+  .build__list li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.875rem 1rem 0.875rem 1.25rem; border-radius: 999px; }
+  @media (max-width: 30rem) { .build__list li { border-radius: 18px; flex-direction: column; align-items: flex-start; gap: 0.5rem; } }
+  .chip--in { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+  .faq-wrap { max-width: calc(52rem + 2 * var(--pad)); }
+</style>

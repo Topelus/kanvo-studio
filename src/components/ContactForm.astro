@@ -1,0 +1,109 @@
+---
+/**
+ * Formulaire de contact (Web3Forms), en français.
+ * - Clé renseignée (site.form.web3formsKey) : envoi en arrière-plan avec JS, ou envoi classique puis page /merci/ sans JS.
+ * - Clé vide : formulaire INACTIF. Les champs sont désactivés et un avis renvoie vers WhatsApp et l'e-mail.
+ *   Aucune donnée ne part. Il suffit de coller la clé dans src/site.config.ts pour l'activer.
+ * Anti-spam : champ piège `botcheck`.
+ */
+import { site } from '../site.config';
+import { routes, whatsappLink } from '../i18n/ui';
+
+const key = site.form.web3formsKey;
+const active = Boolean(key);
+const redirect = new URL(routes.thanks, site.url).href;
+---
+<form class="cform card" action={active ? 'https://api.web3forms.com/submit' : undefined} method="post" data-active={active ? 'true' : undefined}>
+  {!active && (
+    <p class="notice notice--info">
+      Le formulaire sera activé très bientôt. En attendant, écrivez-nous sur <a href={whatsappLink()} target="_blank" rel="noopener">WhatsApp</a> ou à <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
+    </p>
+  )}
+  <fieldset disabled={!active}>
+    <legend class="visually-hidden">Vos coordonnées et votre demande</legend>
+    {active && <input type="hidden" name="access_key" value={key} />}
+    <input type="hidden" name="subject" value={`Demande d’audit depuis ${site.name}`} />
+    <input type="hidden" name="from_name" value={site.name} />
+    <input type="hidden" name="redirect" value={redirect} />
+    <div class="hp-field" aria-hidden="true">
+      <label>Ne pas cocher <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="cf-name">Votre nom *</label>
+        <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120" />
+      </div>
+      <div class="field">
+        <label for="cf-org">Structure *</label>
+        <input id="cf-org" name="structure" type="text" autocomplete="organization" required maxlength="160" placeholder="École, incubateur, agence…" />
+      </div>
+      <div class="field">
+        <label for="cf-phone">Téléphone ou WhatsApp *</label>
+        <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+229 01 …" maxlength="30" />
+      </div>
+      <div class="field">
+        <label for="cf-email">E-mail</label>
+        <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="160" />
+      </div>
+    </div>
+    <div class="field">
+      <label for="cf-site">Votre site ou votre page Facebook actuels</label>
+      <input id="cf-site" name="site_actuel" type="text" inputmode="url" maxlength="300" placeholder="Laissez vide si vous n’en avez pas" />
+    </div>
+    <div class="field">
+      <label for="cf-message">Votre demande *</label>
+      <textarea id="cf-message" name="message" required maxlength="3000" placeholder="Votre ville, ce que vous attendez d’un site…"></textarea>
+    </div>
+    <label class="checkbox">
+      <input type="checkbox" name="consent" value="oui" required />
+      <span>J’accepte que Kanvo Studio utilise ces informations pour me répondre. <a href={routes.privacy}>Confidentialité</a>.</span>
+    </label>
+
+    <div class="cform__status" role="status" aria-live="polite"></div>
+    <button class="pill pill--accent pill--lg" type="submit">Envoyer ma demande</button>
+  </fieldset>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.cform[data-active]').forEach((form) => {
+    const status = form.querySelector<HTMLDivElement>('.cform__status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const show = (kind: 'success' | 'error', text: string) => {
+      status.className = `cform__status notice notice--${kind}`;
+      status.textContent = text;
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const label = button.textContent;
+      button.disabled = true;
+      button.textContent = 'Envoi en cours…';
+      try {
+        const data = Object.fromEntries(new FormData(form));
+        delete (data as Record<string, unknown>).redirect;
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.success !== false) { form.reset(); show('success', 'Merci, votre demande est bien partie. Nous vous répondons sur WhatsApp ou par e-mail.'); }
+        else show('error', 'L’envoi n’a pas abouti. Réessayez, ou écrivez-nous sur WhatsApp.');
+      } catch {
+        show('error', 'L’envoi n’a pas abouti. Réessayez, ou écrivez-nous sur WhatsApp.');
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  });
+</script>
+
+<style>
+  .cform { padding: clamp(1.25rem, 1rem + 1.5vw, 2rem); display: grid; gap: 1rem; }
+  .cform fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 1rem; min-width: 0; }
+  .cform fieldset:disabled { opacity: 0.55; }
+  .cform__status:empty { display: none; }
+  .cform button { justify-self: start; }
+  @media (max-width: 30rem) { .cform button { width: 100%; } }
+</style>

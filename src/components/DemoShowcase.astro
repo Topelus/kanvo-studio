@@ -1,0 +1,67 @@
+---
+/**
+ * Grande carte d'une démo : captures ordinateur et téléphone, ce qu'elle démontre, lien vers le site en ligne.
+ * Utilisée sur /realisations/ (les 3) et sur chaque page secteur (une seule).
+ */
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { routes } from '../i18n/ui';
+import type { Demo } from '../data/demos';
+
+interface Props { demo: Demo; headingLevel?: 'h2' | 'h3'; showSectorLink?: boolean }
+const { demo: d, headingLevel = 'h2', showSectorLink = false } = Astro.props;
+const H = headingLevel;
+---
+<article class="show card" id={d.ref.toLowerCase()} style={`--sw:${d.color};--si:${d.ink}`}>
+  <div class="show__visual">
+    <Image class="show__desk" src={d.desktop} alt={d.desktopAlt} widths={[480, 800, 1100]} sizes="(min-width: 64rem) 40vw, 100vw" />
+    <Image class="show__phone" src={d.mobile} alt={d.mobileAlt} widths={[160, 240]} sizes="(min-width: 64rem) 9rem, 7rem" />
+  </div>
+  <div class="show__body">
+    <p class="show__chips"><span class="chip">Démo · {d.sector}</span> <span class="chip">Style « {d.archetype} »</span></p>
+    <H class="show__title">{d.name}</H>
+    <p class="show__pitch">{d.pitch}</p>
+    <p class="show__label">Ce qu’elle démontre</p>
+    <ul class="ticks small">
+      {d.demonstrates.map((x) => <li>{x}</li>)}
+    </ul>
+    <dl class="show__specs">
+      {d.specs.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+    </dl>
+    <div class="pill-row">
+      <a class="pill pill--dark" href={d.url} target="_blank" rel="noopener">Voir le site en ligne <Icon name="arrow-up-right" /></a>
+      {showSectorLink && <a class="pill pill--light" href={routes[d.sectorRoute]}>Le secteur</a>}
+    </div>
+    <p class="show__note">Entreprise fictive, site réel.</p>
+  </div>
+</article>
+
+<style>
+  .show { display: grid; gap: 0; overflow: hidden; padding: 0.625rem; }
+  @media (min-width: 64rem) { .show { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); } }
+  .show__visual {
+    position: relative; border-radius: 14px; overflow: hidden; background: var(--sw);
+    padding: clamp(1.25rem, 0.5rem + 3vw, 3rem) clamp(2.5rem, 1rem + 5vw, 5rem) clamp(1.25rem, 0.5rem + 3vw, 3rem) clamp(1rem, 0.5rem + 2vw, 2rem);
+    display: grid; align-items: center; min-height: 16rem;
+  }
+  .show__visual :global(.show__desk) {
+    width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top;
+    border-radius: 10px; box-shadow: var(--shadow-soft);
+  }
+  .show__visual :global(.show__phone) {
+    position: absolute; right: clamp(0.75rem, 0.4rem + 1.5vw, 1.75rem); bottom: clamp(0.75rem, 0.4rem + 1.5vw, 1.75rem);
+    width: clamp(5.5rem, 4rem + 6vw, 9rem); aspect-ratio: 780 / 1500; object-fit: cover; object-position: top;
+    border-radius: 16px; border: 4px solid #111; box-shadow: var(--shadow-soft);
+  }
+  .show__body { padding: clamp(1rem, 0.6rem + 1.5vw, 2rem); display: flex; flex-direction: column; gap: 0.875rem; }
+  .show__chips { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+  .show__title { font-size: var(--fs-h2); }
+  .show__pitch { color: var(--color-text-muted); }
+  .show__label { font-family: var(--font-heading); font-weight: 600; color: var(--color-primary); margin-top: 0.25rem; }
+  .show__specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin: 0.25rem 0 0; }
+  .show__specs div { background: var(--color-bg); border-radius: 14px; padding: 0.625rem 0.75rem; }
+  .show__specs dt { font-size: var(--fs-tag); color: var(--color-text-muted); }
+  .show__specs dd { margin: 0; font-weight: 600; font-size: var(--fs-small); color: var(--color-primary); line-height: 1.35; }
+  @media (max-width: 30rem) { .show__specs { grid-template-columns: 1fr; } }
+  .show__note { font-size: var(--fs-tag); color: var(--color-text-muted); }
+</style>

@@ -1,0 +1,201 @@
+/*
+ * Styles communs « L'étoffe ». Aucune couleur en dur : tout vient de theme.css.
+ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--color-primary); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0; min-height: 100vh; padding: var(--frame);
+  font-family: var(--font-body); font-size: var(--fs-body); line-height: 1.6;
+  color: var(--color-text); background: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+img, svg, video { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4 {
+  font-family: var(--font-heading); font-weight: 600; line-height: 1.15;
+  color: var(--color-primary); margin: 0; letter-spacing: -0.015em; text-wrap: balance;
+}
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); line-height: 1.2; }
+h3 { font-size: var(--fs-h3); line-height: 1.3; }
+p { margin: 0; text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; }
+a { color: var(--color-accent-text); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; border-radius: 6px; }
+strong { font-weight: 600; }
+.nowrap { white-space: nowrap; }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  padding: 0.75rem 1.25rem; background: var(--color-surface); color: var(--color-primary);
+  border-radius: var(--radius); font-weight: 600;
+}
+.skip-link:focus { top: 1rem; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- La feuille crème posée sur le cadre indigo ---------- */
+.sheet {
+  background: var(--color-bg); border-radius: var(--radius-big);
+  padding: var(--frame); min-height: calc(100vh - 2 * var(--frame)); overflow: clip;
+}
+.wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad); }
+.section { padding-block: clamp(3rem, 2rem + 4vw, 6rem); }
+.section--tight { padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+.measure { max-width: 38rem; }
+.stack > * + * { margin-top: var(--stack, 1rem); }
+
+/* Titres d'affichage (Outfit 700, très serré) */
+.display { font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-display); line-height: 0.98; letter-spacing: -0.04em; color: var(--color-text); }
+.kicker { font-size: var(--fs-small); font-weight: 600; color: var(--color-accent-text); }
+.lead { font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem); line-height: 1.55; }
+.muted { color: var(--color-text-muted); }
+.small { font-size: var(--fs-small); }
+
+/* En-tête de section façon épingle : grand titre d'un côté, paragraphe de l'autre */
+.split-head { display: grid; gap: 1rem 3rem; align-items: center; margin-bottom: clamp(1.75rem, 1rem + 2.5vw, 3rem); }
+.split-head p { color: var(--color-text-muted); max-width: 30rem; font-size: var(--fs-small); }
+@media (min-width: 52rem) {
+  .split-head { grid-template-columns: auto minmax(0, 30rem); justify-content: space-between; }
+  .split-head--right { grid-template-columns: minmax(0, 30rem) auto; }
+  .split-head--right .display { order: 2; text-align: right; }
+}
+
+/* ---------- Pastilles (boutons) ---------- */
+.pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 2.75rem; padding: 0.625rem 1.25rem;
+  font-family: var(--font-heading); font-weight: 600; font-size: 1rem; line-height: 1.2;
+  border-radius: var(--radius); border: 1.5px solid transparent;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.pill svg { width: 1.125rem; height: 1.125rem; flex: none; }
+.pill--accent { background: var(--color-accent); color: var(--color-on-accent); }
+.pill--accent:hover { background: var(--color-accent-hover); }
+.pill--dark { background: var(--color-primary); color: var(--color-on-primary); }
+.pill--dark:hover { background: var(--color-primary-2); }
+.pill--light { background: var(--color-surface); color: var(--color-primary); border-color: var(--color-border); }
+.pill--light:hover { border-color: var(--color-primary); }
+.pill--ghost { color: var(--color-on-primary); border-color: rgb(251 248 243 / 0.45); }
+.pill--ghost:hover { background: rgb(251 248 243 / 0.14); }
+.pill--lg { min-height: 3.25rem; padding-inline: 1.5rem; font-size: 1.0625rem; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* Flèche ronde */
+.round {
+  display: inline-grid; place-items: center; flex: none;
+  width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  background: var(--color-surface); color: var(--color-primary);
+  transition: transform 0.15s ease;
+}
+.round svg { width: 1.125rem; height: 1.125rem; }
+.round--dark { background: var(--color-primary); color: var(--color-on-primary); }
+.round--line { background: transparent; color: var(--color-on-primary); border: 1.5px solid rgb(251 248 243 / 0.7); }
+a:hover > .round, .round:hover { transform: rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) { a:hover > .round, .round:hover { transform: none; } }
+
+/* Lien avec flèche */
+.link-arrow { display: inline-flex; align-items: center; gap: 0.375rem; font-weight: 600; color: var(--color-accent-text); }
+.link-arrow svg { width: 1em; height: 1em; }
+
+/* ---------- La pastille tissée (signature) ---------- */
+.weave {
+  display: inline-block; vertical-align: middle;
+  width: 2.6em; height: 1.1em; margin-inline: 0.12em; border-radius: var(--radius);
+  background: var(--weave) center / cover, var(--color-accent);
+  transform: translateY(-0.08em);
+}
+
+/* ---------- En-tête des pages intérieures (dans le héros-carte) ---------- */
+.ph { max-width: 46rem; }
+.ph .kicker { color: var(--color-on-primary); margin-bottom: 0.75rem; }
+.ph h1 { font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-display); line-height: 0.98; letter-spacing: -0.04em; color: var(--color-on-primary); }
+.ph p.lead { margin-top: 1.25rem; max-width: 38rem; color: var(--color-on-primary); }
+.ph .pill-row { margin-top: 1.75rem; }
+
+/* Grande phrase avec pastille tissée */
+.statement { font-family: var(--font-heading); font-weight: 600; font-size: clamp(1.375rem, 1.1rem + 1.1vw, 2rem); line-height: 1.3; color: var(--color-primary); letter-spacing: -0.01em; max-width: 48rem; }
+
+/* Cartes numérotées */
+.cards { list-style: none; display: grid; gap: 0.875rem; }
+@media (min-width: 40rem) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .cards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cards > li { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.625rem; }
+.num { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--color-primary); color: var(--color-on-primary); font-family: var(--font-heading); font-weight: 600; font-size: 1rem; }
+.cards h3 { font-size: 1.1875rem; }
+.cards p { font-size: var(--fs-small); color: var(--color-text-muted); }
+
+/* Liste à puces rondes */
+.ticks { list-style: none; display: grid; gap: 0.625rem; }
+.ticks li { position: relative; padding-left: 1.75rem; }
+.ticks li::before { content: ''; position: absolute; left: 0.25rem; top: 0.55em; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--color-accent); }
+.ticks--muted li::before { background: transparent; border: 1.5px solid var(--color-text-muted); }
+
+/* Petite étiquette en pastille */
+.chip { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 999px; font-size: var(--fs-tag); font-weight: 600; border: 1px solid var(--color-border); background: var(--color-bg); color: var(--color-primary); white-space: nowrap; }
+.chip--accent { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
+
+/* ---------- Cartes ---------- */
+.card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); }
+.photo-card {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius-card);
+  color: var(--color-on-primary); background: var(--color-primary);
+}
+.photo-card > img, .photo-card > picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.photo-card::before { content: ''; position: absolute; inset: 0; background: var(--veil); z-index: -1; }
+.photo-card h2, .photo-card h3 { color: var(--color-on-primary); }
+
+/* ---------- Avis et formulaires ---------- */
+.notice { padding: 0.875rem 1.125rem; border-radius: 14px; border: 1px solid var(--color-border); background: var(--color-surface); font-size: var(--fs-small); }
+.notice--success { border-color: var(--color-success); color: var(--color-success); }
+.notice--error { border-color: var(--color-error); color: var(--color-error); }
+.notice--info { border-left: 4px solid var(--color-accent); }
+
+.field { display: grid; gap: 0.375rem; }
+.field label { font-weight: 600; font-size: var(--fs-small); color: var(--color-primary); }
+.field input, .field textarea, .field select {
+  width: 100%; min-height: 3rem; padding: 0.75rem 1.125rem;
+  font: inherit; font-size: 1rem; color: var(--color-text);
+  background: var(--color-surface); border: 1px solid #c9c1b4; border-radius: 14px;
+}
+.field textarea { min-height: 8rem; resize: vertical; }
+.field input:focus, .field textarea:focus { outline: 3px solid var(--color-accent); outline-offset: 0; border-color: var(--color-primary); }
+.checkbox { display: flex; gap: 0.625rem; align-items: flex-start; font-size: var(--fs-small); }
+.checkbox input { width: 1.25rem; height: 1.25rem; margin-top: 0.15rem; accent-color: var(--color-primary); flex: none; }
+.hp-field { position: absolute; left: -9999px; }
+.grid-2 { display: grid; gap: 1rem; }
+@media (min-width: 40rem) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Texte long ---------- */
+.prose { max-width: 44rem; }
+.prose > * + * { margin-top: 1rem; }
+.prose h2 { margin-top: 2.5rem; font-size: var(--fs-h3); }
+.prose ul { padding-left: 1.25rem; }
+.prose li + li { margin-top: 0.375rem; }
+
+/* ---------- Questions fréquentes en pastilles ---------- */
+.faq { display: grid; gap: 0.625rem; }
+.faq details { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 24px; }
+.faq summary {
+  display: flex; justify-content: space-between; gap: 1rem; align-items: center;
+  padding: 1rem 1rem 1rem 1.5rem; cursor: pointer; list-style: none;
+  font-family: var(--font-heading); font-weight: 600; font-size: 1.0625rem; color: var(--color-primary);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: '+'; display: grid; place-items: center; flex: none;
+  width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1.5px solid var(--color-border);
+  font-size: 1.25rem; line-height: 1; color: var(--color-primary);
+}
+.faq details[open] summary::after { content: '–'; background: var(--color-primary); color: var(--color-on-primary); border-color: var(--color-primary); }
+.faq details > div { padding: 0 1.5rem 1.25rem; max-width: 46rem; }
+.faq details > div > * + * { margin-top: 0.75rem; }
+
+@media print {
+  html, body { background: #fff; padding: 0; }
+  .wa-pill { display: none !important; }
+}

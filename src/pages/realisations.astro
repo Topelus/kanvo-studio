@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroCard from '../components/HeroCard.astro';
+import DemoShowcase from '../components/DemoShowcase.astro';
+import ContactCard from '../components/ContactCard.astro';
+import { routes } from '../i18n/ui';
+import { demos } from '../data/demos';
+---
+<BaseLayout
+  title="Réalisations : 3 démos de sites web"
+  description="Trois sites complets réalisés par Kanvo Studio pour une école privée, un incubateur et un promoteur immobilier (entreprises fictives) : rapides sur téléphone, WhatsApp, FR et EN."
+  breadcrumb={[{ name: 'Réalisations', path: routes.realisations }]}
+>
+  <HeroCard>
+    <div class="ph">
+      <p class="kicker">Réalisations</p>
+      <h1>Trois démos, trois styles, en ligne</h1>
+      <p class="lead">Nous avons construit un site complet pour chacun de nos secteurs. Les entreprises sont fictives, mais les sites sont réels : ouvrez-les sur votre téléphone et jugez par vous-même.</p>
+      <ul class="pill-row jump">
+        {demos.map((d) => <li><a class="pill pill--ghost" href={`#${d.ref.toLowerCase()}`}>{d.name}</a></li>)}
+      </ul>
+    </div>
+  </HeroCard>
+
+  <section class="wrap section--tight">
+    <p class="statement">Aucun des trois ne ressemble aux autres : chaque site est tissé <span class="weave" aria-hidden="true"></span> pour son secteur et son public.</p>
+  </section>
+
+  <section class="wrap section--tight stack-shows" aria-label="Les démos">
+    {demos.map((d) => <DemoShowcase demo={d} showSectorLink />)}
+  </section>
+
+  <section class="wrap section--tight" aria-labelledby="common-title">
+    <h2 id="common-title" class="common-title">Ce que les trois ont en commun</h2>
+    <ul class="cards cards--4">
+      <li class="card"><h3>Rapides en 3G</h3><p>Lighthouse mobile entre 97 et 100, images compressées, aucun script inutile.</p></li>
+      <li class="card"><h3>WhatsApp partout</h3><p>Un bouton sur chaque page, avec un message prérempli selon la page.</p></li>
+      <li class="card"><h3>Trouvables sur Google</h3><p>Titres, descriptions, données structurées, plan du site et fiche Google.</p></li>
+      <li class="card"><h3>Français et anglais</h3><p>Pour la diaspora, les bailleurs et les partenaires étrangers.</p></li>
+    </ul>
+  </section>
+
+  <ContactCard title="Votre site, le prochain ?" />
+</BaseLayout>
+
+<style>
+  .jump { list-style: none; }
+  .stack-shows { display: grid; gap: 1.25rem; }
+  .common-title { margin-bottom: 1.25rem; }
+</style>

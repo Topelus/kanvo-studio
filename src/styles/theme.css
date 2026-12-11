@@ -1,0 +1,50 @@
+/*
+ * Thème Kanvo Studio : charte validée (01_marque/charte.md), structure « L'atelier » (design/DESIGN.md).
+ */
+:root {
+  /* Couleurs */
+  --color-primary: #1f2a44;        /* Indigo nuit : rail, titres, bloc final */
+  --color-primary-2: #2a3757;      /* Indigo clair : survol dans le rail */
+  --color-on-primary: #fbf8f3;     /* Crème sur indigo (13,5:1) */
+  --color-on-primary-muted: #b9c0cf; /* Brume sur indigo (7,8:1) */
+  --color-accent: #d9822b;         /* Ocre kanvô : bouton principal */
+  --color-accent-hover: #e3924a;
+  --color-on-accent: #1f2a44;      /* Indigo sur ocre (4,9:1), jamais de blanc */
+  --color-accent-text: #a85a17;    /* Liens sur crème (4,8:1) */
+  --color-bg: #fbf8f3;             /* Crème */
+  --color-surface: #ffffff;
+  --color-text: #1c1c1c;           /* Encre */
+  --color-text-muted: #5b6170;     /* Ardoise */
+  --color-border: #e5dfd5;         /* Sable */
+  --color-whatsapp: #25d366;       /* Réservé à la pastille WhatsApp */
+  --color-success: #2e7d4f;
+  --color-warning: #a85a17;
+  --color-error: #b42318;
+
+  /* Polices */
+  --font-heading: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Échelle, mobile d'abord */
+  --fs-giant: clamp(5.25rem, 1rem + 17vw, 13rem);
+  --fs-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem);
+  --fs-h1: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --fs-h2: clamp(1.625rem, 1.3rem + 1.3vw, 2.25rem);
+  --fs-h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --fs-body: clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem);
+  --fs-small: 0.9375rem;
+  --fs-tag: 0.8125rem;
+
+  /* Formes */
+  --radius: 999px;          /* pastilles */
+  --radius-card: 20px;      /* cartes */
+  --radius-big: 28px;       /* grandes cartes, feuille */
+  --veil: rgb(31 42 68 / 0.6);
+  --veil-strong: rgb(31 42 68 / 0.8);
+  --shadow-soft: 0 10px 30px rgb(28 28 28 / 0.18);
+
+  /* Mise en page */
+  --frame: clamp(0.5rem, 0.3rem + 0.8vw, 0.875rem);  /* marge du cadre indigo */
+  --wrap: 76rem;
+  --pad: clamp(1rem, 0.4rem + 2.6vw, 3.5rem);
+}

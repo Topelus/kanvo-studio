@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroCard from '../components/HeroCard.astro';
+import { site } from '../site.config';
+import { routes } from '../i18n/ui';
+---
+<BaseLayout
+  title="Confidentialité et mentions légales"
+  description="Mentions légales et politique de confidentialité du site de Kanvo Studio, studio web à Cotonou (Bénin)."
+  breadcrumb={[{ name: 'Confidentialité', path: routes.privacy }]}
+>
+  <HeroCard>
+    <div class="ph">
+      <p class="kicker">Informations légales</p>
+      <h1>Confidentialité et mentions légales</h1>
+    </div>
+  </HeroCard>
+
+  <section class="wrap section">
+    <div class="prose card legal">
+      <h2>Éditeur du site</h2>
+      <p>{site.name}, studio de création de sites web, Cotonou, Bénin.<br />
+      Contact : <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>, {site.contact.phoneDisplay} (WhatsApp).</p>
+      <p>Statut juridique et numéros d’immatriculation : en cours, ils seront indiqués ici dès leur obtention.</p>
+
+      <h2>Hébergement</h2>
+      <p>Le site est un site statique, sans base de données ni compte utilisateur. L’hébergeur sera précisé ici à la mise en ligne définitive.</p>
+
+      <h2>Données que nous recevons</h2>
+      <p>Nous ne recevons que ce que vous choisissez de nous envoyer : un message WhatsApp, un e-mail ou le formulaire de contact (nom, structure, téléphone, e-mail facultatif, site actuel facultatif, message).</p>
+      <ul>
+        <li><strong>Finalité :</strong> répondre à votre demande et préparer votre audit gratuit.</li>
+        <li><strong>Base :</strong> votre consentement, donné en cochant la case du formulaire ou en nous écrivant.</li>
+        <li><strong>Durée :</strong> 12 mois après notre dernier échange, puis suppression, sauf si nous travaillons ensemble (les données du contrat sont alors conservées le temps légal).</li>
+        <li><strong>Destinataires :</strong> Kanvo Studio uniquement. Rien n’est vendu ni cédé.</li>
+      </ul>
+      <p>Le formulaire passe par le service Web3Forms, qui transmet le message par e-mail. WhatsApp est un service de Meta, soumis à ses propres conditions.</p>
+
+      <h2>Cookies et mesure d’audience</h2>
+      <p>Ce site ne dépose aucun cookie de suivi ou publicitaire et ne charge aucun script de mesure d’audience tiers.</p>
+
+      <h2>Vos droits</h2>
+      <p>Conformément au Code du numérique de la République du Bénin, vous pouvez demander l’accès à vos données, leur rectification ou leur suppression en écrivant à <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>. Vous pouvez aussi saisir l’Autorité de protection des données à caractère personnel (APDP).</p>
+
+      <h2>Démos</h2>
+      <p>Les sites présentés dans nos réalisations sont des démos construites pour des entreprises fictives. Les photos viennent de Pexels, sous licence Pexels.</p>
+
+      <p class="small muted">Dernière mise à jour : décembre 2026.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal { padding: clamp(1.25rem, 1rem + 2vw, 3rem); margin-inline: auto; }
+  .legal h2:first-child { margin-top: 0; }
+</style>

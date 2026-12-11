@@ -1,0 +1,47 @@
+---
+/**
+ * Pastille WhatsApp flottante et étiquetée (bas droite), lien wa.me sans script tiers.
+ * Elle apparaît après un premier défilement (petit script intégré). Sans JS, elle reste visible.
+ */
+import { whatsappLink } from '../i18n/ui';
+import Icon from './Icon.astro';
+
+interface Props { message?: string }
+const { message } = Astro.props;
+---
+<a class="wa-pill" href={whatsappLink(message)} target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp (nouvel onglet)" data-wa-pill>
+  <Icon name="whatsapp" />
+  <span class="wa-pill__long">Écrire sur WhatsApp</span><span class="wa-pill__short" aria-hidden="true">WhatsApp</span>
+</a>
+
+<script>
+  const pill = document.querySelector<HTMLElement>('[data-wa-pill]');
+  if (pill) {
+    const update = () => pill.toggleAttribute('data-hidden', window.scrollY < window.innerHeight * 0.7);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+</script>
+
+<style>
+  .wa-pill {
+    position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 60;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    height: 3.25rem; padding: 0 1.125rem 0 0.875rem;
+    border-radius: 999px; background: var(--color-whatsapp); color: var(--color-text);
+    font-family: var(--font-heading); font-weight: 600; font-size: 1rem; text-decoration: none;
+    box-shadow: var(--shadow-soft), inset 0 0 0 1px rgb(0 0 0 / 0.08);
+  }
+  .wa-pill :global(svg) { width: 1.625rem; height: 1.625rem; }
+  .wa-pill__long { display: none; }
+  .wa-pill[data-hidden] { opacity: 0; transform: translateY(1rem); pointer-events: none; visibility: hidden; }
+  @media (prefers-reduced-motion: no-preference) {
+    .wa-pill { transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s; }
+  }
+  .wa-pill:hover { background: #3ee07a; }
+  @media (min-width: 48rem) {
+    .wa-pill { right: 1.5rem; bottom: 1.5rem; }
+    .wa-pill__long { display: inline; }
+    .wa-pill__short { display: none; }
+  }
+</style>

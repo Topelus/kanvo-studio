@@ -1,0 +1,90 @@
+---
+/**
+ * Héros-carte : grande carte arrondie remplie d'une photo voilée d'indigo,
+ * navigation en pastilles en haut, contenu au centre, et en option :
+ * - slot « corner » : carte posée en bas à gauche ;
+ * - notch : encoche crème en bas à droite qui accueille une pastille d'action.
+ * size="home" : hauteur d'écran ; size="page" : en-tête réduit des pages intérieures.
+ */
+import { getImage } from 'astro:assets';
+import PillNav from './PillNav.astro';
+import heroWide from '../assets/photos/heros-large.jpg';
+import heroTall from '../assets/photos/heros-haut.jpg';
+
+interface Props {
+  size?: 'home' | 'page';
+  wide?: ImageMetadata;
+  tall?: ImageMetadata;
+  alt?: string;
+  notch?: { href: string; label: string; external?: boolean };
+  /** Lien de la flèche ronde (bas droite, au-dessus de l'encoche). */
+  next?: string;
+}
+const { size = 'page', wide = heroWide, tall = heroTall, alt = '', notch, next } = Astro.props;
+const eager = { loading: 'eager' as const, decoding: 'async' as const };
+const w1 = await getImage({ src: wide, width: 1600, format: 'webp', quality: 68 });
+const w2 = await getImage({ src: wide, width: 1000, format: 'webp', quality: 68 });
+const t1 = await getImage({ src: tall, width: 760, format: 'webp', quality: 62 });
+const t2 = await getImage({ src: tall, width: 520, format: 'webp', quality: 62 });
+---
+<section class:list={['hero', `hero--${size}`]}>
+  <picture>
+    <source media="(min-width: 48rem)" srcset={`${w2.src} 1000w, ${w1.src} 1600w`} sizes="100vw" type="image/webp" />
+    <source srcset={`${t2.src} 520w, ${t1.src} 760w`} sizes="100vw" type="image/webp" />
+    <img class="hero__img" src={t1.src} alt={alt} width={tall.width} height={tall.height} fetchpriority="high" {...eager} />
+  </picture>
+  <div class="hero__inner">
+    <PillNav />
+    <div class="hero__content"><slot /></div>
+    <div class="hero__bottom">
+      <div class="hero__corner"><slot name="corner" /></div>
+      {next && <a class="round round--line hero__next" href={next} aria-label="Descendre vers la suite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>}
+    </div>
+  </div>
+  {notch && (
+    <div class="hero__notch">
+      <a class="pill pill--accent pill--lg" href={notch.href} {...(notch.external ? { target: '_blank', rel: 'noopener' } : {})}>{notch.label}</a>
+    </div>
+  )}
+</section>
+
+<style>
+  .hero {
+    --r: var(--radius-big);
+    position: relative; isolation: isolate; border-radius: var(--r); overflow: hidden;
+    color: var(--color-on-primary); background: var(--color-primary);
+  }
+  .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--veil); }
+  .hero--page::before { background: var(--veil-strong); }
+  .hero__inner {
+    display: flex; flex-direction: column; gap: 1.5rem;
+    padding: clamp(0.625rem, 0.4rem + 0.8vw, 1rem);
+  }
+  .hero--home .hero__inner { min-height: max(38rem, min(56rem, calc(100svh - 4 * var(--frame)))); }
+  .hero__content { flex: 1; display: grid; align-content: center; padding-inline: clamp(0.5rem, 0.2rem + 2vw, 2.5rem); }
+  .hero--page .hero__content { padding-block: clamp(2rem, 1rem + 4vw, 4.5rem) clamp(1.5rem, 1rem + 2vw, 3rem); }
+  .hero__bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+  .hero__corner:empty { display: none; }
+  .hero--home .hero__bottom { min-height: 4.5rem; }
+  .hero__next { margin-left: auto; }
+  .hero--home .hero__next { margin-bottom: 4.75rem; }
+
+  /* Encoche crème en bas à droite, avec ses deux angles rentrants */
+  .hero__notch {
+    position: absolute; right: 0; bottom: 0; z-index: 3;
+    padding: 0.75rem 0 0 0.75rem; background: var(--color-bg);
+    border-top-left-radius: var(--r);
+  }
+  .hero__notch::before, .hero__notch::after {
+    content: ''; position: absolute; width: var(--r); height: var(--r);
+    background: radial-gradient(circle at 0 0, transparent calc(var(--r) - 0.5px), var(--color-bg) var(--r));
+  }
+  .hero__notch::before { right: 0; top: calc(-1 * var(--r)); }
+  .hero__notch::after { left: calc(-1 * var(--r)); bottom: 0; }
+
+  @media (max-width: 47.99rem) {
+    .hero--home .hero__next { display: none; }
+    .hero--home .hero__bottom { padding-bottom: 4.5rem; }
+  }
+</style>

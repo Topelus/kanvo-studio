@@ -1,0 +1,312 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroCard from '../components/HeroCard.astro';
+import Icon from '../components/Icon.astro';
+import ContactCard from '../components/ContactCard.astro';
+import { site } from '../site.config';
+import { routes, fcfa } from '../i18n/ui';
+import { demos } from '../data/demos';
+import { founder } from '../data/offer';
+import { faqHome } from '../data/faq';
+import photoEcole from '../assets/photos/secteur-ecole.jpg';
+import photoIncub from '../assets/photos/secteur-incubateur.jpg';
+import photoImmo from '../assets/photos/secteur-immo.jpg';
+import photoFils from '../assets/photos/contact-fils.jpg';
+
+const sectors = [
+  { route: routes.ecoles, name: 'Écoles et centres de formation', text: 'Résultats, frais en FCFA, pré-inscription en ligne : ce que les parents cherchent avant de visiter.', demo: 'Les Rôniers', photo: photoEcole, alt: 'Élèves attentifs dans une salle de classe' },
+  { route: routes.sae, name: 'Incubateurs et SAE', text: 'Appels à candidatures, startups, impact et version anglaise pour les bailleurs.', demo: 'Lagune Ventures', photo: photoIncub, alt: 'Deux personnes travaillent devant un tableau dans un espace de coworking' },
+  { route: routes.immo, name: 'Immobilier diaspora', text: 'Dossier foncier par bien, prix en FCFA et en euros, visite en visio.', demo: 'Ayi Habitat', photo: photoImmo, alt: 'Villa moderne entourée de palmiers' },
+];
+
+const audit = [
+  { label: 'Vitesse sur téléphone', value: '11 s en 3G', state: 'bad', note: 'Les visiteurs partent avant la fin du chargement' },
+  { label: 'Fiche Google', value: 'Introuvable', state: 'bad', note: 'Absente des recherches « école privée Calavi »' },
+  { label: 'Bouton WhatsApp', value: 'Numéro non cliquable', state: 'warn', note: 'Le parent doit recopier le numéro' },
+  { label: 'Lecture sur téléphone', value: 'Texte trop petit', state: 'warn', note: 'Il faut zoomer pour lire les frais' },
+  { label: 'Page Facebook', value: 'À jour', state: 'ok', note: 'Publications régulières, à relier au site' },
+];
+const stateLabel = { bad: 'À corriger', warn: 'À améliorer', ok: 'Bien' } as const;
+---
+<BaseLayout
+  title={site.name}
+  description="Kanvo Studio crée des sites web rapides pour les écoles, incubateurs et promoteurs immobiliers du Bénin : WhatsApp, Mobile Money, Google. Audit gratuit à Cotonou."
+>
+  <HeroCard size="home" next="#intro" notch={{ href: routes.contact, label: 'Demander mon audit gratuit' }}>
+    <div class="hc">
+      <p class="hc__kicker">Des sites web</p>
+      <h1 class="hc__title"><span class="visually-hidden">Des sites web </span>tissés<span class="visually-hidden"> sur mesure pour les entreprises qui comptent</span></h1>
+      <p class="hc__lead">sur mesure pour les écoles, les incubateurs et les promoteurs du Bénin. Rapides sur téléphone, joignables sur WhatsApp, trouvables sur Google.</p>
+    </div>
+    <a slot="corner" class="demo-count" href="#realisations">
+      <span class="demo-count__text">
+        <strong>3 démos</strong>
+        <span>en ligne, une par secteur</span>
+      </span>
+      <span class="demo-count__thumbs" aria-hidden="true">
+        {demos.map((d) => (
+          <Image src={d.mobile} alt="" width={96} height={96} fit="cover" position="top" class="demo-count__thumb" />
+        ))}
+      </span>
+    </a>
+  </HeroCard>
+
+  <!-- Bande d'introduction -->
+  <section id="intro" class="wrap intro">
+    <div class="intro__who">
+      <h2>Pour les entreprises qui comptent</h2>
+      <p class="small muted">Connues à Cotonou, absentes ou mal présentées en ligne.</p>
+    </div>
+    <a class="intro__thumb" href={routes.realisations} aria-label="Voir les réalisations">
+      <Image src={photoFils} alt="" width={360} height={225} fit="cover" />
+      <span class="round round--dark"><Icon name="arrow-up-right" /></span>
+    </a>
+    <p class="intro__statement">
+      Chaque site est tissé <span class="weave" aria-hidden="true"></span> à Cotonou, pour s’ouvrir vite, même en 3G, et faire écrire vos clients sur WhatsApp.
+    </p>
+  </section>
+
+  <!-- Secteurs : pastilles + mosaïque -->
+  <section class="wrap section--tight" aria-labelledby="secteurs">
+    <h2 id="secteurs" class="visually-hidden">Trois secteurs</h2>
+    <div class="filters">
+      <ul class="pill-row">
+        <li><a class="pill pill--dark" href={routes.realisations}>Tous les secteurs</a></li>
+        <li><a class="pill pill--light" href={routes.ecoles}>Écoles</a></li>
+        <li><a class="pill pill--light" href={routes.sae}>Incubateurs</a></li>
+        <li><a class="pill pill--light" href={routes.immo}>Immobilier</a></li>
+      </ul>
+      <a class="pill pill--light filters__all" href={routes.realisations}>Voir tout</a>
+    </div>
+    <ul class="mosaic">
+      {sectors.map((s, i) => (
+        <li class:list={['photo-card', 'sector', i === 0 && 'sector--wide']}>
+          <Image src={s.photo} alt={s.alt} widths={[480, 800, 1100]} sizes={i === 0 ? '(min-width: 64rem) 46vw, 100vw' : '(min-width: 64rem) 23vw, 100vw'} />
+          <a class="sector__link" href={s.route}>
+            <span class="sector__top">
+              <h3>{s.name}</h3>
+              <span class="round"><Icon name="arrow-up-right" /></span>
+            </span>
+            <span class="sector__text">{s.text}</span>
+            <span class="sector__tag">Démo : {s.demo}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Réalisations -->
+  <section id="realisations" class="wrap section" aria-labelledby="real-title">
+    <div class="split-head">
+      <h2 id="real-title" class="display">Nos réalisations</h2>
+      <p>Trois sites complets, en ligne, chacun avec son propre style. Les entreprises sont fictives ; les sites, eux, sont réels et rapides sur téléphone.</p>
+    </div>
+    <ul class="demos">
+      {demos.map((d) => (
+        <li class="card demo">
+          <div class="demo__shot" style={`--sw:${d.color}`}>
+            <Image src={d.desktop} alt={d.desktopAlt} widths={[420, 640, 900]} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 50vw, 100vw" />
+            <span class="demo__chip">Démo · {d.sector}</span>
+          </div>
+          <div class="demo__body">
+            <h3>{d.name}</h3>
+            <p class="small muted">Style « {d.archetype} » · {d.specs[1].label} {d.specs[1].value}</p>
+          </div>
+          <div class="demo__foot">
+            <a class="link-arrow small" href={`${routes.realisations}#${d.ref.toLowerCase()}`}>Ce qu’elle démontre</a>
+            <a class="round round--dark" href={d.url} target="_blank" rel="noopener" aria-label={`Ouvrir la démo ${d.name} en ligne (nouvel onglet)`}><Icon name="arrow-up-right" /></a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Offre -->
+  <section class="wrap section--tight" aria-labelledby="offre-title">
+    <div class="split-head split-head--right">
+      <h2 id="offre-title" class="display">L’offre</h2>
+      <p>Des prix affichés en FCFA. Paiement en trois fois (50 %, 30 %, 20 %), par MTN MoMo, Moov Money, Celtiis Cash ou virement.</p>
+    </div>
+    <div class="tiles">
+      <a class="tile tile--pack photo-card" href={routes.offre}>
+        <Image src={photoFils} alt="" widths={[600, 1000]} sizes="(min-width: 64rem) 60vw, 100vw" />
+        <span class="tile__top"><span class="tile__name">Pack Présence</span><span class="round"><Icon name="arrow-up-right" /></span></span>
+        <span class="tile__price">{fcfa(350000)}</span>
+        <span class="tile__text">5 pages sur mesure, fiche Google, WhatsApp, domaine à votre nom, mise en ligne en 2 à 3 semaines.</span>
+      </a>
+      <a class="tile tile--founder" href={`${routes.offre}#fondateur`}>
+        <span class="tile__top"><span class="tile__name">Client fondateur</span><span class="round round--dark"><Icon name="arrow-up-right" /></span></span>
+        <span class="tile__price">{fcfa(founder.pack)}</span>
+        <span class="tile__text">−{founder.discount} % sur le Pack pour nos {founder.places} premiers clients, en échange d’un témoignage et de 2 recommandations.</span>
+      </a>
+      <a class="tile tile--light" href={`${routes.offre}#maintenance`}>
+        <span class="tile__top"><span class="tile__name">Maintenance</span><span class="round round--dark"><Icon name="arrow-up-right" /></span></span>
+        <span class="tile__price">dès {fcfa(15000)} <small>/ mois</small></span>
+        <span class="tile__text">Hébergement, sauvegardes, mises à jour et petites retouches.</span>
+      </a>
+      <a class="tile tile--dark" href={`${routes.offre}#seo-local`}>
+        <span class="tile__top"><span class="tile__name">SEO local</span><span class="round"><Icon name="arrow-up-right" /></span></span>
+        <span class="tile__price">{fcfa(100000)}</span>
+        <span class="tile__text">Fiche Google optimisée, 10 annuaires, pages locales, stratégie d’avis. Sans promesse de « 1re place » : des résultats mesurés.</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Audit -->
+  <section class="wrap section audit" aria-labelledby="audit-title">
+    <div class="audit__head">
+      <h2 id="audit-title" class="display">Un audit gratuit avant toute proposition</h2>
+      <p class="muted">Nous regardons votre présence comme un parent, un candidat ou un acheteur : Google, votre site ou votre page Facebook, WhatsApp, la lecture sur téléphone. Vous recevez une fiche claire, avec les priorités, même si vous ne travaillez pas avec nous.</p>
+    </div>
+    <figure class="sheet-card card">
+      <div class="sheet-card__head">
+        <p class="sheet-card__title">Fiche d’audit</p>
+        <p class="sheet-card__sub">Exemple, école fictive à Abomey-Calavi</p>
+      </div>
+      <ul>
+        {audit.map((a) => (
+          <li class={`row row--${a.state}`}>
+            <span class="row__label">{a.label}</span>
+            <span class="row__value">{a.value}</span>
+            <span class="row__state">{stateLabel[a.state as keyof typeof stateLabel]}</span>
+            <span class="row__note">{a.note}</span>
+          </li>
+        ))}
+      </ul>
+      <figcaption class="sheet-card__foot">Priorité n°1 : une fiche Google complète et un site qui s’ouvre en moins de 3 s.</figcaption>
+    </figure>
+  </section>
+
+  <!-- Questions fréquentes -->
+  <section class="wrap section--tight faq-wrap" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions fréquentes</h2>
+    <div class="faq">
+      {faqHome.map((q, i) => (
+        <details open={i === 0}>
+          <summary>{q.q}</summary>
+          <div><p>{q.a}</p></div>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <ContactCard />
+</BaseLayout>
+
+<style>
+  /* ---------- Héros ---------- */
+  .hc { display: grid; justify-items: center; text-align: center; padding-block: 1rem; }
+  .hc__kicker { font-family: var(--font-heading); font-weight: 600; font-size: clamp(1.25rem, 1rem + 1.2vw, 2rem); margin-bottom: -0.1em; }
+  .hc__title {
+    font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-giant);
+    line-height: 0.82; letter-spacing: -0.055em; color: var(--color-on-primary); margin-left: -0.04em;
+  }
+  .hc__lead { max-width: 34rem; margin-top: clamp(1rem, 0.5rem + 1.5vw, 1.75rem); font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem); color: var(--color-on-primary); }
+
+  .demo-count {
+    display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--color-on-primary);
+    padding: 0.625rem 0.625rem 0.625rem 1rem; border-radius: 22px;
+    background: rgb(31 42 68 / 0.72); border: 1px solid rgb(251 248 243 / 0.22);
+  }
+  .demo-count__text { display: grid; line-height: 1.25; font-size: var(--fs-tag); color: var(--color-on-primary-muted); }
+  .demo-count__text strong { font-family: var(--font-heading); font-size: 1.375rem; color: var(--color-on-primary); }
+  .demo-count__thumbs { display: flex; }
+  .demo-count :global(.demo-count__thumb) { width: 2.75rem; height: 2.75rem; border-radius: 50%; object-fit: cover; border: 2px solid var(--color-primary); }
+  .demo-count :global(.demo-count__thumb + .demo-count__thumb) { margin-left: -0.75rem; }
+  .demo-count:hover strong { text-decoration: underline; text-underline-offset: 0.15em; }
+
+  /* ---------- Introduction ---------- */
+  .intro { display: grid; gap: 1.5rem; align-items: center; padding-block: clamp(2.5rem, 1.5rem + 3vw, 4rem) clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+  .intro__who h2 { font-size: var(--fs-h3); max-width: 14rem; }
+  .intro__who p { margin-top: 0.5rem; max-width: 16rem; }
+  .intro__thumb { position: relative; display: block; width: min(100%, 15rem); border-radius: var(--radius-card); overflow: hidden; }
+  .intro__thumb :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; filter: grayscale(0.85) contrast(1.05); }
+  .intro__thumb .round { position: absolute; right: 0.75rem; bottom: 0.75rem; }
+  .intro__statement { font-family: var(--font-heading); font-weight: 600; font-size: clamp(1.375rem, 1.1rem + 1.1vw, 2rem); line-height: 1.3; color: var(--color-primary); letter-spacing: -0.01em; }
+  @media (min-width: 60rem) {
+    .intro { grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 6fr); gap: 2rem; }
+  }
+
+  /* ---------- Pastilles de filtre + mosaïque ---------- */
+  .filters { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.25rem; }
+  .filters .pill-row { list-style: none; }
+  .filters .pill { min-height: 2.5rem; padding: 0.5rem 1.125rem; font-size: 0.9375rem; }
+  @media (max-width: 40rem) { .filters__all { display: none; } }
+  .mosaic { list-style: none; display: grid; gap: 0.875rem; }
+  @media (min-width: 40rem) { .mosaic { grid-template-columns: 1fr 1fr; } .sector--wide { grid-column: 1 / -1; } }
+  @media (min-width: 64rem) { .mosaic { grid-template-columns: 2fr 1fr 1fr; } .sector--wide { grid-column: auto; } }
+  .sector { min-height: clamp(17rem, 14rem + 8vw, 23rem); }
+  .sector__link { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem; color: inherit; text-decoration: none; }
+  .sector__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .sector h3 { font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem); line-height: 1.1; letter-spacing: -0.02em; max-width: 14ch; }
+  .sector--wide h3 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.5rem); }
+  .sector__text { font-size: var(--fs-small); max-width: 30rem; color: var(--color-on-primary); }
+  .sector__tag {
+    margin-top: auto; align-self: flex-start; padding: 0.375rem 0.875rem; border-radius: 999px;
+    font-size: var(--fs-tag); font-weight: 600; background: rgb(31 42 68 / 0.7); border: 1px solid rgb(251 248 243 / 0.25);
+  }
+
+  /* ---------- Démos ---------- */
+  .demos { list-style: none; display: grid; gap: 1rem; }
+  @media (min-width: 40rem) { .demos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) { .demos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .demo { display: flex; flex-direction: column; padding: 0.625rem; }
+  .demo__shot { position: relative; border-radius: 14px; overflow: hidden; background: var(--sw); }
+  .demo__shot :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .demo__chip {
+    position: absolute; left: 0.625rem; top: 0.625rem; padding: 0.3rem 0.75rem; border-radius: 999px;
+    font-size: var(--fs-tag); font-weight: 600; background: var(--color-surface); color: var(--color-primary);
+  }
+  .demo__body { padding: 0.875rem 0.5rem 0.5rem; }
+  .demo__body h3 { font-size: 1.25rem; }
+  .demo__foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: auto; padding: 0.5rem 0.25rem 0.25rem 0.5rem; }
+
+  /* ---------- Tuiles de l'offre ---------- */
+  .tiles { display: grid; gap: 0.875rem; }
+  @media (min-width: 48rem) { .tiles { grid-template-columns: 3fr 2fr; } }
+  @media (min-width: 64rem) { .tiles { grid-template-columns: 5fr 3fr; } }
+  .tile {
+    display: flex; flex-direction: column; gap: 0.5rem; min-height: 15rem; padding: 1.25rem;
+    border-radius: var(--radius-card); text-decoration: none; color: inherit;
+  }
+  .tile__top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: auto; }
+  .tile__name { font-family: var(--font-heading); font-weight: 600; font-size: 1.25rem; }
+  .tile__price { font-family: var(--font-heading); font-weight: 700; font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem); letter-spacing: -0.04em; line-height: 1; margin-top: 2rem; }
+  .tile__price small { font-size: 0.45em; font-weight: 600; letter-spacing: 0; }
+  .tile__text { font-size: var(--fs-small); max-width: 32rem; }
+  .tile--pack { min-height: 18rem; color: var(--color-on-primary); }
+  .tile--founder { background: var(--color-accent); color: var(--color-on-accent); }
+  .tile--light { background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text); }
+  .tile--light .tile__price { color: var(--color-primary); }
+  .tile--dark { background: var(--color-primary); color: var(--color-on-primary); }
+  .tile--dark .tile__text { color: var(--color-on-primary-muted); }
+
+  /* ---------- Audit ---------- */
+  .audit__head { text-align: center; display: grid; justify-items: center; gap: 1rem; margin-bottom: clamp(1.75rem, 1rem + 2vw, 2.75rem); }
+  .audit__head .display { max-width: 16ch; }
+  .audit__head p { max-width: 40rem; }
+  .sheet-card { max-width: 46rem; margin: 0 auto; overflow: hidden; }
+  .sheet-card ul { list-style: none; }
+  .sheet-card__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1rem; padding: 1.125rem 1.5rem; border-bottom: 1px solid var(--color-border); }
+  .sheet-card__title { font-family: var(--font-heading); font-weight: 600; font-size: 1.125rem; color: var(--color-primary); }
+  .sheet-card__sub { font-size: var(--fs-tag); color: var(--color-text-muted); }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 0.125rem 1rem; padding: 0.875rem 1.5rem; border-bottom: 1px solid var(--color-border); font-size: var(--fs-small); }
+  .row__label { font-weight: 600; color: var(--color-primary); }
+  .row__value { grid-column: 1; }
+  .row__state {
+    grid-column: 2; grid-row: 1 / span 2; align-self: center;
+    padding: 0.25rem 0.75rem; border-radius: 999px; font-size: var(--fs-tag); font-weight: 600;
+    border: 1px solid currentColor;
+  }
+  .row--bad .row__state { color: var(--color-error); }
+  .row--warn .row__state { color: var(--color-warning); }
+  .row--ok .row__state { color: var(--color-success); }
+  .row__note { grid-column: 1 / -1; font-size: var(--fs-tag); color: var(--color-text-muted); }
+  .sheet-card__foot { padding: 1rem 1.5rem 1.25rem; font-size: var(--fs-small); font-weight: 600; color: var(--color-primary); }
+
+  /* ---------- FAQ ---------- */
+  .faq-wrap { max-width: calc(52rem + 2 * var(--pad)); }
+  .faq-wrap h2 { margin-bottom: 1.25rem; text-align: center; }
+
+</style>

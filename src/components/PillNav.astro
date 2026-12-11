@@ -1,0 +1,69 @@
+---
+/**
+ * Navigation en pastilles, posée en haut du héros-carte.
+ * Logo rond à gauche, pastilles des rubriques, « Contact » à droite.
+ * La rangée défile horizontalement sur les petits écrans : rien n'est caché, aucun JS.
+ */
+import { site } from '../site.config';
+import { nav, routes } from '../i18n/ui';
+import Logo from './Logo.astro';
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const items = nav.filter((n) => n.key !== 'contact');
+---
+<header class="pnav">
+  <a class="pnav__logo" href={routes.home} aria-label={`${site.name}, accueil`}><Logo /></a>
+  <nav class="pnav__nav" aria-label="Navigation principale">
+    <ul class="pnav__list">
+      {items.map((n) => (
+        <li>
+          <a href={routes[n.key]} aria-current={isCurrent(routes[n.key]) ? 'page' : undefined}>{n.short ?? n.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <a class="pnav__contact" href={routes.contact} aria-current={isCurrent(routes.contact) ? 'page' : undefined}>Contact</a>
+</header>
+
+<script>
+  // Sur mobile, fait défiler la rangée de pastilles pour que la page en cours soit visible.
+  const list = document.querySelector<HTMLElement>('.pnav__list');
+  const cur = list?.querySelector<HTMLElement>('[aria-current="page"]');
+  if (list && cur && list.scrollWidth > list.clientWidth) {
+    list.scrollLeft = cur.offsetLeft - (list.clientWidth - cur.offsetWidth) / 2;
+  }
+</script>
+
+<style>
+  .pnav {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 0.75rem;
+  }
+  .pnav__logo { justify-self: start; display: inline-flex; padding: 0.25rem 0.75rem 0.25rem 0.25rem; border-radius: 999px; background: rgb(31 42 68 / 0.55); text-decoration: none; }
+  .pnav__logo :global(.logo__mark) { width: 2.25rem; height: 2.25rem; }
+  .pnav__nav { min-width: 0; }
+  .pnav__list {
+    position: relative; list-style: none; display: flex; gap: 0.25rem; width: max-content; max-width: 100%;
+    padding: 0.25rem; border-radius: 999px; background: rgb(31 42 68 / 0.55);
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .pnav__list::-webkit-scrollbar { display: none; }
+  .pnav a { text-decoration: none; }
+  .pnav__list a, .pnav__contact {
+    display: block; white-space: nowrap; padding: 0.5rem 1rem; border-radius: 999px;
+    font-family: var(--font-heading); font-weight: 600; font-size: 0.9375rem; line-height: 1.2;
+    color: var(--color-on-primary); transition: background-color 0.15s ease;
+  }
+  .pnav__list a:hover { background: rgb(251 248 243 / 0.14); }
+  .pnav__list a[aria-current='page'] { background: var(--color-bg); color: var(--color-primary); }
+  .pnav__contact { border: 1.5px solid rgb(251 248 243 / 0.55); background: rgb(31 42 68 / 0.35); }
+  .pnav__contact:hover, .pnav__contact[aria-current='page'] { background: var(--color-bg); color: var(--color-primary); }
+
+  /* Mobile : logo + Contact sur la première ligne, rangée de pastilles dessous */
+  @media (max-width: 47.99rem) {
+    .pnav { grid-template-columns: 1fr auto; }
+    .pnav__nav { grid-column: 1 / -1; grid-row: 2; }
+    .pnav__list { width: 100%; }
+  }
+</style>

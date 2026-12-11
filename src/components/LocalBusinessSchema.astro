@@ -1,0 +1,66 @@
+---
+/**
+ * Données structurées schema.org : ProfessionalService avec les vrais contacts
+ * et le catalogue de l'offre (prix en FCFA, 01_marque/offre.md).
+ * Pas d'adresse précise ni d'horaires : rien n'est publié pour l'instant.
+ * Tester : https://search.google.com/test/rich-results
+ */
+import { site } from '../site.config';
+import { offers } from '../data/offer';
+
+const c = site.contact;
+const sameAs = Object.values(site.social).filter(Boolean);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${site.url}/#organisation`,
+  name: site.name,
+  description: site.description.fr,
+  slogan: 'Des sites web tissés sur mesure pour les entreprises qui comptent.',
+  url: site.url,
+  logo: `${site.url}/favicon.svg`,
+  image: new URL(site.ogImage, site.url).href,
+  telephone: c.phone,
+  email: c.email,
+  priceRange: site.priceRange,
+  currenciesAccepted: 'XOF',
+  paymentAccepted: 'Mobile Money (MTN MoMo, Moov Money, Celtiis Cash), virement bancaire, espèces',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: c.address.city,
+    addressRegion: c.address.region,
+    addressCountry: c.address.country,
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Cotonou' },
+    { '@type': 'City', name: 'Abomey-Calavi' },
+    { '@type': 'City', name: 'Porto-Novo' },
+    { '@type': 'Country', name: 'Bénin' },
+  ],
+  knowsAbout: ['Création de sites web', 'Référencement local', 'Google Business Profile', 'Paiement Mobile Money', 'WhatsApp Business'],
+  knowsLanguage: ['fr', 'en'],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: c.phone,
+    email: c.email,
+    contactType: 'customer service',
+    availableLanguage: ['French', 'English'],
+  },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Offre Kanvo Studio',
+    itemListElement: offers.map((o) => ({
+      '@type': 'Offer',
+      name: o.name,
+      description: o.summary,
+      price: o.price,
+      priceCurrency: 'XOF',
+      ...(o.perMonth ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: o.price, priceCurrency: 'XOF', unitText: 'mois' } } : {}),
+      itemOffered: { '@type': 'Service', name: o.name },
+    })),
+  },
+  sameAs: sameAs.length ? sameAs : undefined,
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

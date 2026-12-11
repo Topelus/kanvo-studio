@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroCard from '../components/HeroCard.astro';
+import { routes } from '../i18n/ui';
+---
+<BaseLayout title="Page introuvable" description="Cette page n’existe pas ou a été déplacée." noindex>
+  <HeroCard>
+    <div class="ph">
+      <p class="kicker">Erreur 404</p>
+      <h1>Ce fil ne mène nulle part</h1>
+      <p class="lead">La page demandée n’existe pas ou a été déplacée.</p>
+      <div class="pill-row">
+        <a class="pill pill--accent pill--lg" href={routes.home}>Retour à l’accueil</a>
+        <a class="pill pill--ghost pill--lg" href={routes.contact}>Nous contacter</a>
+      </div>
+    </div>
+  </HeroCard>
+</BaseLayout>

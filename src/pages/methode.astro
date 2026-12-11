@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroCard from '../components/HeroCard.astro';
+import ContactCard from '../components/ContactCard.astro';
+import { routes } from '../i18n/ui';
+import { steps } from '../data/method';
+import { faqHome } from '../data/faq';
+
+const needs = [
+  { title: 'Votre logo', text: 'Et vos couleurs, si vous en avez. Sinon, nous partons de votre enseigne ou de vos documents.' },
+  { title: 'Vos textes', text: 'Ce que vous faites, pour qui, vos prix ou vos frais. Nous les mettons en forme ; la rédaction complète est en option.' },
+  { title: 'Vos photos', text: 'Les vôtres, prises au téléphone, suffisent souvent. Nous pouvons aussi vous orienter vers un photographe.' },
+  { title: 'Une personne de contact', text: 'Quelqu’un qui valide la maquette et répond à nos questions, sur WhatsApp de préférence.' },
+];
+const faqMore = [
+  ...faqHome.slice(1),
+  { q: 'Que se passe-t-il si nous arrêtons la maintenance ?', a: 'Le site reste en ligne. À partir de la 2e année, le domaine et l’hébergement sont renouvelés pour 25 000 FCFA par an, sans modification ni assistance. Vous pouvez aussi tout reprendre à votre nom : nous vous remettons les accès.' },
+  { q: 'Travaillez-vous avec des structures hors de Cotonou ?', a: 'Oui. Nous nous déplaçons à Abomey-Calavi et à Porto-Novo, et tout le reste se fait très bien sur WhatsApp et en visio, y compris depuis l’étranger.' },
+];
+---
+<BaseLayout
+  title="Méthode : de l’audit gratuit à la mise en ligne"
+  description="Comment Kanvo Studio travaille : audit gratuit, maquette validée, mise en ligne en 2 à 3 semaines, formation et 30 jours de garantie. Paiement en 3 fois."
+  breadcrumb={[{ name: 'Méthode', path: routes.methode }]}
+>
+  <HeroCard>
+    <div class="ph">
+      <p class="kicker">Méthode</p>
+      <h1>Quatre étapes, sans surprise</h1>
+      <p class="lead">Vous savez à chaque étape ce que nous faisons, ce que vous validez et ce que vous payez. Le premier pas, l’audit, est gratuit.</p>
+      <div class="pill-row">
+        <a class="pill pill--accent pill--lg" href={routes.contact}>Demander mon audit gratuit</a>
+      </div>
+    </div>
+  </HeroCard>
+
+  <section class="wrap section--tight">
+    <p class="statement">Un seul interlocuteur, du premier message <span class="weave" aria-hidden="true"></span> à la mise en ligne, puis pour le suivi.</p>
+  </section>
+
+  <section class="wrap section--tight" aria-labelledby="steps-title">
+    <h2 id="steps-title" class="visually-hidden">Les étapes</h2>
+    <ol class="steps">
+      {steps.map((s, i) => (
+        <li class:list={['step', i === 0 && 'step--first']}>
+          <span class="step__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{s.name}</h3>
+          <p>{s.short}</p>
+          <p class="chip">{s.when}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap section" aria-labelledby="needs-title">
+    <div class="split-head">
+      <h2 id="needs-title" class="display">Ce qu’il nous faut de vous</h2>
+      <p>Le délai de 2 à 3 semaines court à partir du moment où nous avons vos contenus. Pas besoin que tout soit parfait : nous vous aidons à trier.</p>
+    </div>
+    <ul class="cards cards--4">
+      {needs.map((n) => <li class="card"><h3>{n.title}</h3><p>{n.text}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="wrap section--tight faq-wrap" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="faq-title">Questions fréquentes</h2>
+    <div class="faq">
+      {faqMore.map((q, i) => (
+        <details open={i === 0}>
+          <summary>{q.q}</summary>
+          <div><p>{q.a}</p></div>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <ContactCard />
+</BaseLayout>
+
+<style>
+  .steps { list-style: none; display: grid; gap: 0.875rem; }
+  @media (min-width: 48rem) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 72rem) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .step { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.5rem; border-radius: var(--radius-card); background: var(--color-surface); border: 1px solid var(--color-border); min-height: 18rem; }
+  .step p:not(.chip) { font-size: var(--fs-small); color: var(--color-text-muted); }
+  .step .chip { margin-top: auto; align-self: flex-start; white-space: normal; }
+  .step__num { font-family: var(--font-heading); font-weight: 700; font-size: 3.5rem; letter-spacing: -0.05em; line-height: 1; color: var(--color-primary); }
+  .step--first { background: var(--color-primary); border-color: var(--color-primary); }
+  .step--first h3, .step--first .step__num { color: var(--color-on-primary); }
+  .step--first p:not(.chip) { color: var(--color-on-primary-muted); }
+  .step--first .chip { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
+  .faq-wrap { max-width: calc(52rem + 2 * var(--pad)); }
+  .faq-title { margin-bottom: 1.25rem; text-align: center; }
+</style>

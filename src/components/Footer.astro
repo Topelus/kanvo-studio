@@ -1,0 +1,51 @@
+---
+import { site } from '../site.config';
+import { nav, routes, whatsappLink } from '../i18n/ui';
+import Logo from './Logo.astro';
+const year = new Date().getFullYear();
+---
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <Logo tone="light" />
+      <p>Le <em>kanvô</em> est le pagne tissé à la main du Bénin, à Abomey et à Porto-Novo : un travail précis, solide et fait sur mesure. C’est ce que nous voulons dire d’un site web.</p>
+    </div>
+    <nav aria-label="Pages du site">
+      <p class="foot__title">Pages</p>
+      <ul>
+        {nav.map((n) => <li><a href={routes[n.key]}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div>
+      <p class="foot__title">Contact</p>
+      <ul>
+        <li><a href={whatsappLink()} target="_blank" rel="noopener">WhatsApp : {site.contact.phoneDisplay}</a></li>
+        <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
+        <li>Cotonou, Bénin</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot__legal">
+    <p>© {year} {site.name}. Studio web à Cotonou.</p>
+    <p><a href={routes.privacy}>Confidentialité et mentions légales</a></p>
+  </div>
+</footer>
+
+<style>
+  .foot { margin-top: clamp(1rem, 0.5rem + 2vw, 2rem); }
+  .foot__grid { display: grid; gap: 2rem; padding-block: 2.5rem 2rem; }
+  @media (min-width: 48rem) { .foot__grid { grid-template-columns: 1.4fr 1fr 1fr; gap: 3rem; } }
+  .foot__brand p { margin-top: 1rem; max-width: 26rem; color: var(--color-text-muted); font-size: var(--fs-small); }
+  .foot__brand em { font-style: normal; font-weight: 600; color: var(--color-text); }
+  .foot__title { font-family: var(--font-heading); font-weight: 600; color: var(--color-primary); margin-bottom: 0.625rem; }
+  .foot ul { list-style: none; display: grid; gap: 0.25rem; font-size: var(--fs-small); }
+  .foot ul a { color: var(--color-text); text-decoration: none; display: inline-block; padding-block: 0.25rem; }
+  .foot ul a:hover { color: var(--color-accent-text); text-decoration: underline; }
+  .foot__legal {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem;
+    padding-block: 1.25rem 5rem; border-top: 1px solid var(--color-border);
+    font-size: var(--fs-tag); color: var(--color-text-muted);
+  }
+  .foot__legal a { color: var(--color-text-muted); }
+  @media (min-width: 48rem) { .foot__legal { padding-bottom: 1.5rem; } }
+</style>

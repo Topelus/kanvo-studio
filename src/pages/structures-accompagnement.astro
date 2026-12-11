@@ -1,0 +1,51 @@
+---
+/**
+ * Page SAE : gabarit secteur + bloc « partenariat » (le principe seulement, sans chiffres :
+ * décision du porteur du projet le 2026-12-11 ; conditions de 01_marque/offre.md §7 pas encore validées).
+ */
+import SectorPage from '../components/SectorPage.astro';
+import Icon from '../components/Icon.astro';
+import { sectors } from '../data/sectors';
+import { whatsappLink } from '../i18n/ui';
+
+const partnerMsg = 'Bonjour Kanvo Studio, je souhaite discuter d’un partenariat pour les entreprises que nous accompagnons.';
+const points = [
+  { title: 'Une remise pour vos entreprises', text: 'Les entreprises que vous accompagnez bénéficient d’un tarif préférentiel sur le Pack Présence.' },
+  { title: 'Un atelier gratuit pour vos cohortes', text: '« Être trouvable en ligne » : fiche Google, WhatsApp Business, premières pages. Concret, sur téléphone, d’environ 1 h.' },
+  { title: 'Une contrepartie pour votre structure', text: 'Votre structure y trouve aussi son compte. Nous en convenons ensemble.' },
+];
+---
+<SectorPage sector={sectors.sae}>
+  <section class="wrap section--tight" aria-labelledby="partner-title">
+    <div class="partner">
+      <div class="partner__head">
+        <p class="kicker">Partenariat</p>
+        <h2 id="partner-title" class="display">Un pack digitalisation pour vos entreprises</h2>
+        <p>Vous accompagnez des entreprises qui ont besoin d’être visibles en ligne. Nous pouvons le faire avec vous, à un prix adapté à leurs moyens. Les conditions exactes se fixent en rendez-vous, selon le nombre d’entreprises concernées.</p>
+        <a class="pill pill--accent pill--lg" href={whatsappLink(partnerMsg)} target="_blank" rel="noopener"><Icon name="whatsapp" /> Discuter d’un partenariat</a>
+      </div>
+      <ol class="partner__list">
+        {points.map((p, i) => (
+          <li>
+            <span class="num" aria-hidden="true">{i + 1}</span>
+            <div><h3>{p.title}</h3><p>{p.text}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</SectorPage>
+
+<style>
+  .partner { display: grid; gap: 2rem; padding: clamp(1.5rem, 1rem + 3vw, 3.5rem); border-radius: var(--radius-big); background: var(--color-primary); color: var(--color-on-primary); }
+  @media (min-width: 60rem) { .partner { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 3rem; align-items: center; } }
+  .partner__head { display: grid; gap: 1rem; justify-items: start; }
+  .partner .kicker { color: var(--color-accent); }
+  .partner .display { color: var(--color-on-primary); }
+  .partner__head p:not(.kicker) { color: var(--color-on-primary-muted); max-width: 36rem; }
+  .partner__list { list-style: none; display: grid; gap: 0.75rem; }
+  .partner__list li { display: flex; gap: 1rem; align-items: flex-start; padding: 1.125rem; border-radius: var(--radius-card); background: var(--color-primary-2); }
+  .partner__list .num { background: var(--color-accent); color: var(--color-on-accent); flex: none; }
+  .partner__list h3 { color: var(--color-on-primary); font-size: 1.125rem; }
+  .partner__list p { color: var(--color-on-primary-muted); font-size: var(--fs-small); margin-top: 0.25rem; }
+</style>

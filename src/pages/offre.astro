@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroCard from '../components/HeroCard.astro';
+import ContactCard from '../components/ContactCard.astro';
+import Icon from '../components/Icon.astro';
+import { routes, fcfa } from '../i18n/ui';
+import { founder, packIncluded, packExcluded, options } from '../data/offer';
+
+const maintenance = [
+  { label: 'Prix mensuel', ess: `${fcfa(15000)}`, ser: `${fcfa(30000)}` },
+  { label: 'Prix annuel (2 mois offerts)', ess: fcfa(150000), ser: fcfa(300000) },
+  { label: 'Hébergement, HTTPS, renouvellement du domaine', ess: true, ser: true },
+  { label: 'Sauvegardes et surveillance', ess: true, ser: true },
+  { label: 'Mises à jour techniques et de sécurité', ess: true, ser: true },
+  { label: 'Petites modifications (textes, photos, prix)', ess: '30 min par mois', ser: '2 h par mois' },
+  { label: 'Fiche Google mise à jour (1 publication par mois)', ess: false, ser: true },
+  { label: 'Rapport (visites, clics WhatsApp, appels)', ess: 'Trimestriel', ser: 'Mensuel' },
+  { label: 'Délai de prise en charge', ess: '3 jours ouvrés', ser: '1 jour ouvré' },
+];
+const payment = [
+  { part: '50 %', when: 'À la signature du devis, avant le démarrage' },
+  { part: '30 %', when: 'À la validation de la maquette' },
+  { part: '20 %', when: 'Avant la mise en ligne sur votre domaine' },
+];
+---
+<BaseLayout
+  title="Offre et prix en FCFA"
+  description="Prix de Kanvo Studio : Pack Présence 350 000 FCFA (site de 5 pages, fiche Google, WhatsApp, domaine), maintenance dès 15 000 FCFA par mois, SEO local 100 000 FCFA. Paiement en 3 fois, Mobile Money."
+  breadcrumb={[{ name: 'Offre et prix', path: routes.offre }]}
+>
+  <HeroCard>
+    <div class="ph">
+      <p class="kicker">Offre et prix</p>
+      <h1>Des prix affichés, en FCFA</h1>
+      <p class="lead">Un pack complet pour être présent en ligne, des options si vous en avez besoin, et une maintenance facultative. Pas de « sur devis » pour l’essentiel.</p>
+      <div class="pill-row">
+        <a class="pill pill--accent pill--lg" href={routes.contact}>Demander mon audit gratuit</a>
+        <a class="pill pill--ghost pill--lg" href="#fondateur">Tarif client fondateur</a>
+      </div>
+    </div>
+  </HeroCard>
+
+  <!-- Pack -->
+  <section id="pack" class="wrap section--tight" aria-labelledby="pack-title">
+    <div class="pack card">
+      <div class="pack__head">
+        <p class="chip">K-PRE</p>
+        <h2 id="pack-title" class="display">Pack Présence</h2>
+        <p class="pack__price">{fcfa(350000)}</p>
+        <p class="muted">Un site professionnel de 5 pages, pensé pour le téléphone, en ligne en 2 à 3 semaines après réception de vos contenus.</p>
+        <a class="pill pill--dark" href={routes.contact}>Demander mon audit gratuit</a>
+      </div>
+      <div class="pack__lists">
+        <div>
+          <h3>Inclus</h3>
+          <ul class="ticks small">{packIncluded.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div>
+          <h3>Non inclus (sauf option)</h3>
+          <ul class="ticks ticks--muted small">{packExcluded.map((x) => <li>{x}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fondateur -->
+  <section id="fondateur" class="wrap section--tight" aria-labelledby="founder-title">
+    <div class="founder">
+      <div>
+        <p class="founder__kicker">Places restantes : {founder.places} sur {founder.places}</p>
+        <h2 id="founder-title" class="display">Client fondateur <span class="nowrap">−{founder.discount} %</span></h2>
+        <p>Nous lançons le studio. Nos {founder.places} premiers clients paient moins cher, en échange de trois choses :</p>
+        <ol class="founder__list">
+          <li>un témoignage écrit et une courte vidéo filmée au téléphone (30 à 60 s) ;</li>
+          <li>le droit de présenter votre site dans nos réalisations ;</li>
+          <li>deux recommandations auprès d’autres entreprises (une mise en relation suffit).</li>
+        </ol>
+      </div>
+      <dl class="founder__prices">
+        <div><dt>Pack Présence</dt><dd><s>{fcfa(350000)}</s> <strong>{fcfa(founder.pack)}</strong></dd></div>
+        <div><dt>Mise en place SEO local</dt><dd><s>{fcfa(100000)}</s> <strong>{fcfa(founder.seo)}</strong></dd></div>
+        <div><dt>Options à la carte</dt><dd><strong>−{founder.discount} %</strong></dd></div>
+        <div><dt>Maintenance et suivi SEO</dt><dd>Tarif normal</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Options -->
+  <section id="options" class="wrap section--tight" aria-labelledby="options-title">
+    <div class="split-head">
+      <h2 id="options-title" class="display">Les options</h2>
+      <p>À ajouter au Pack selon vos besoins. Chaque option figure sur le devis, avec son prix.</p>
+    </div>
+    <ul class="opts">
+      {options.map((o) => <li class="card"><span>{o.name}</span><strong>{o.price}</strong></li>)}
+    </ul>
+  </section>
+
+  <!-- Maintenance -->
+  <section id="maintenance" class="wrap section--tight" aria-labelledby="maint-title">
+    <div class="split-head split-head--right">
+      <h2 id="maint-title" class="display">Maintenance</h2>
+      <p>Facultative. Engagement de 3 mois, puis résiliable avec un préavis de 1 mois. Sans maintenance, le domaine et l’hébergement sont renouvelés pour 25 000 FCFA par an à partir de la 2e année.</p>
+    </div>
+    <div class="table-wrap card">
+      <table class="mtable">
+        <caption class="visually-hidden">Comparaison des formules de maintenance Essentiel et Sérénité</caption>
+        <thead><tr><th scope="col"><span class="visually-hidden">Prestation</span></th><th scope="col">Essentiel</th><th scope="col">Sérénité</th></tr></thead>
+        <tbody>
+          {maintenance.map((r) => (
+            <tr>
+              <th scope="row">{r.label}</th>
+              {[r.ess, r.ser].map((v) => (
+                <td>{v === true ? <span class="yes"><Icon name="check" label="Oui" /></span> : v === false ? <span class="no" aria-label="Non">—</span> : v}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted note">Au-delà du forfait : 15 000 FCFA de l’heure, par tranche de 30 min. Les heures non utilisées ne sont pas reportées.</p>
+  </section>
+
+  <!-- SEO local -->
+  <section id="seo-local" class="wrap section--tight" aria-labelledby="seo-title">
+    <div class="split-head">
+      <h2 id="seo-title" class="display">SEO local</h2>
+      <p>Pour être trouvé sur Google quand on cherche votre activité dans votre ville. Nous ne promettons jamais la « 1re place » : nous nous engageons sur le travail et nous mesurons les résultats.</p>
+    </div>
+    <div class="seo">
+      <article class="card seo__card">
+        <h3>Mise en place</h3>
+        <p class="seo__price">{fcfa(100000)} <small>une fois</small></p>
+        <ul class="ticks small">
+          <li>Audit de départ : vos positions, votre fiche Google, vos concurrents</li>
+          <li>Fiche Google Business Profile optimisée, 10 photos</li>
+          <li>Inscription cohérente dans 10 annuaires locaux et sectoriels</li>
+          <li>Jusqu’à 2 pages locales (par service ou par quartier)</li>
+          <li>Stratégie d’avis : lien, QR code, modèles de message</li>
+        </ul>
+      </article>
+      <article class="card seo__card seo__card--dark">
+        <h3>Suivi mensuel</h3>
+        <p class="seo__price">{fcfa(50000)} <small>par mois</small></p>
+        <ul class="ticks small">
+          <li>4 publications par mois sur la fiche Google</li>
+          <li>1 article ou page optimisée par mois</li>
+          <li>Réponses aux avis, validées par vous</li>
+          <li>Rapport : vues, appels, itinéraires, clics WhatsApp</li>
+          <li>Engagement de 3 mois (le SEO local prend du temps)</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- Paiement -->
+  <section id="paiement" class="wrap section" aria-labelledby="pay-title">
+    <h2 id="pay-title" class="display center">Paiement en trois fois</h2>
+    <ol class="pay">
+      {payment.map((p) => <li class="card"><strong>{p.part}</strong><span>{p.when}</span></li>)}
+    </ol>
+    <ul class="pill-row pay__means" aria-label="Moyens de paiement acceptés">
+      {['MTN MoMo', 'Moov Money', 'Celtiis Cash', 'Virement', 'Espèces contre reçu', 'Carte (depuis l’étranger)'].map((m) => <li class="chip">{m}</li>)}
+    </ul>
+    <p class="small muted center pay__note">Devis valable 30 jours. Le domaine est à votre nom ; le code du site vous est cédé au paiement complet. Prix nets.</p>
+  </section>
+
+  <ContactCard />
+</BaseLayout>
+
+<style>
+  .center { text-align: center; }
+  .pack { display: grid; gap: 2rem; padding: clamp(1.25rem, 0.8rem + 2vw, 2.5rem); }
+  @media (min-width: 60rem) { .pack { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 3rem; } }
+  .pack__head { display: grid; gap: 1rem; justify-items: start; align-content: start; }
+  .pack__price { font-family: var(--font-heading); font-weight: 700; font-size: clamp(2.5rem, 1.8rem + 2.5vw, 3.75rem); letter-spacing: -0.04em; line-height: 1; color: var(--color-primary); }
+  .pack__lists { display: grid; gap: 1.75rem; }
+  @media (min-width: 40rem) { .pack__lists { grid-template-columns: 3fr 2fr; } }
+  .pack__lists h3 { font-size: 1.125rem; margin-bottom: 0.875rem; }
+
+  .founder { display: grid; gap: 2rem; padding: clamp(1.5rem, 1rem + 3vw, 3rem); border-radius: var(--radius-big); background: var(--color-accent); color: var(--color-on-accent); }
+  @media (min-width: 60rem) { .founder { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: 3rem; } }
+  .founder .display { color: var(--color-primary); margin: 0.5rem 0 1rem; }
+  .founder__kicker { display: inline-block; font-weight: 600; font-size: var(--fs-small); padding: 0.3rem 0.875rem; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); }
+  .founder__list { margin-top: 0.75rem; padding-left: 1.25rem; display: grid; gap: 0.375rem; }
+  .founder__prices { margin: 0; display: grid; gap: 0.5rem; }
+  .founder__prices div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; padding: 0.875rem 1.25rem; border-radius: 999px; background: var(--color-bg); color: var(--color-text); }
+  @media (max-width: 30rem) { .founder__prices div { border-radius: 18px; } }
+  .founder__prices dt { font-weight: 600; color: var(--color-primary); }
+  .founder__prices dd { margin: 0; font-size: var(--fs-small); }
+  .founder__prices s { color: var(--color-text-muted); margin-right: 0.375rem; }
+  .founder__prices strong { font-family: var(--font-heading); font-size: 1.125rem; color: var(--color-primary); }
+
+  .opts { list-style: none; display: grid; gap: 0.5rem; }
+  @media (min-width: 52rem) { .opts { grid-template-columns: 1fr 1fr; } }
+  .opts li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.875rem 1.25rem; border-radius: 999px; font-size: var(--fs-small); }
+  .opts strong { white-space: nowrap; color: var(--color-primary); font-family: var(--font-heading); }
+  @media (max-width: 30rem) { .opts li { border-radius: 18px; flex-direction: column; align-items: flex-start; gap: 0.25rem; } }
+
+  .table-wrap { overflow-x: auto; }
+  .mtable { width: 100%; border-collapse: collapse; font-size: var(--fs-small); min-width: 32rem; }
+  .mtable th, .mtable td { padding: 0.875rem 1.25rem; text-align: left; border-bottom: 1px solid var(--color-border); }
+  .mtable tbody tr:last-child > * { border-bottom: 0; }
+  .mtable thead th { font-family: var(--font-heading); font-size: 1.0625rem; color: var(--color-primary); }
+  .mtable thead th:last-child { color: var(--color-accent-text); }
+  .mtable tbody th { font-weight: 400; color: var(--color-text); }
+  .mtable td { font-weight: 600; color: var(--color-primary); white-space: nowrap; }
+  .yes { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--color-primary); color: var(--color-on-primary); }
+  .yes :global(svg) { width: 1rem; height: 1rem; }
+  .no { color: var(--color-text-muted); }
+  .note { margin-top: 0.75rem; }
+
+  .seo { display: grid; gap: 0.875rem; }
+  @media (min-width: 48rem) { .seo { grid-template-columns: 1fr 1fr; } }
+  .seo__card { padding: clamp(1.25rem, 1rem + 1vw, 2rem); display: grid; gap: 1rem; align-content: start; }
+  .seo__price { font-family: var(--font-heading); font-weight: 700; font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem); letter-spacing: -0.04em; line-height: 1; color: var(--color-primary); }
+  .seo__price small { font-size: 0.4em; letter-spacing: 0; font-weight: 600; }
+  .seo__card--dark { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+  .seo__card--dark h3, .seo__card--dark .seo__price { color: var(--color-on-primary); }
+  .seo__card--dark .ticks { color: var(--color-on-primary-muted); }
+
+  .pay { list-style: none; display: grid; gap: 0.875rem; margin-top: 2rem; counter-reset: pay; }
+  @media (min-width: 48rem) { .pay { grid-template-columns: repeat(3, 1fr); } }
+  .pay li { padding: 1.5rem; display: grid; gap: 0.5rem; justify-items: center; text-align: center; border-radius: var(--radius-card); }
+  .pay strong { font-family: var(--font-heading); font-weight: 700; font-size: 3rem; letter-spacing: -0.04em; line-height: 1; color: var(--color-primary); }
+  .pay span { font-size: var(--fs-small); color: var(--color-text-muted); }
+  .pay__means { list-style: none; justify-content: center; margin-top: 1.5rem; }
+  .pay__note { margin-top: 1rem; }
+</style>

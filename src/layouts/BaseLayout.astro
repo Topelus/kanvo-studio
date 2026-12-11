@@ -1,0 +1,70 @@
+---
+/**
+ * Mise en page « L'étoffe » : feuille crème arrondie posée sur le cadre indigo.
+ * Chaque page commence par un <HeroCard> (qui porte la navigation en pastilles).
+ * Usage : <BaseLayout title="Offre et prix" description="…" whatsappMessage="…">…</BaseLayout>
+ */
+import '@fontsource/outfit/latin-600.css';
+import '@fontsource/outfit/latin-700.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-600.css';
+import outfit700 from '@fontsource/outfit/files/outfit-latin-700-normal.woff2?url';
+import '../styles/theme.css';
+import '../styles/global.css';
+
+import { getImage } from 'astro:assets';
+import { site } from '../site.config';
+import pastille from '../assets/photos/pastille-fils.jpg';
+import SEO from '../components/SEO.astro';
+import LocalBusinessSchema from '../components/LocalBusinessSchema.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  /** Message WhatsApp prérempli propre à cette page. */
+  whatsappMessage?: string;
+  /** Fil d'Ariane (données structurées BreadcrumbList), hors accueil. */
+  breadcrumb?: { name: string; path: string }[];
+}
+
+const { title, description = site.description.fr, image, noindex, whatsappMessage, breadcrumb } = Astro.props;
+const crumbs = breadcrumb && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'Accueil', path: '/' }, ...breadcrumb].map((c, i) => ({
+    '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path, site.url).href,
+  })),
+};
+const weave = await getImage({ src: pastille, width: 180, format: 'webp', quality: 60 });
+---
+<!doctype html>
+<html lang="fr-BJ">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f2a44" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="preload" href={outfit700} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <SEO title={title} description={description} lang="fr" image={image} noindex={noindex} />
+    <LocalBusinessSchema />
+    {crumbs && <script type="application/ld+json" set:html={JSON.stringify(crumbs)} />}
+    <style is:inline set:html={`:root{--weave:url(${weave.src})}`}></style>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <div class="sheet">
+      <main id="contenu">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+    <WhatsAppButton message={whatsappMessage} />
+  </body>
+</html>

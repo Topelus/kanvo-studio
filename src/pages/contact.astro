@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroCard from '../components/HeroCard.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../site.config';
+import { routes, whatsappLink } from '../i18n/ui';
+
+const next = [
+  'Vous nous écrivez : le nom de votre structure, votre ville, votre site ou votre page Facebook si vous en avez un.',
+  'Nous regardons votre présence en ligne et vous envoyons votre fiche d’audit sur WhatsApp ou par e-mail.',
+  'Si vous le souhaitez, nous en parlons 20 minutes, par téléphone, en visio ou à Cotonou. Sans engagement.',
+];
+---
+<BaseLayout
+  title="Contact : demander un audit gratuit"
+  description="Demandez l’audit gratuit de votre présence en ligne à Kanvo Studio, à Cotonou : WhatsApp +229 01 57 39 85 22, e-mail contact.kanvostudio@gmail.com."
+  breadcrumb={[{ name: 'Contact', path: routes.contact }]}
+>
+  <HeroCard>
+    <div class="ph">
+      <p class="kicker">Contact</p>
+      <h1>Demandez votre audit gratuit</h1>
+      <p class="lead">Le plus rapide : un message WhatsApp. Nous répondons en français ou en anglais.</p>
+    </div>
+  </HeroCard>
+
+  <section class="wrap section--tight" aria-label="Nous joindre">
+    <div class="ways">
+      <a class="way way--wa" href={whatsappLink()} target="_blank" rel="noopener">
+        <span class="way__top"><Icon name="whatsapp" /><span class="round"><Icon name="arrow-up-right" /></span></span>
+        <span class="way__label">WhatsApp</span>
+        <span class="way__value">{site.contact.phoneDisplay}</span>
+        <span class="way__hint">Message prérempli : il ne reste qu’à l’envoyer.</span>
+      </a>
+      <a class="way card" href={`mailto:${site.contact.email}?subject=${encodeURIComponent('Demande d’audit gratuit')}`}>
+        <span class="way__top"><Icon name="mail" /><span class="round round--dark"><Icon name="arrow-up-right" /></span></span>
+        <span class="way__label">E-mail</span>
+        <span class="way__value way__value--sm">{site.contact.email}</span>
+        <span class="way__hint">Pour envoyer des documents ou recevoir un devis.</span>
+      </a>
+      <a class="way card" href={`tel:${site.contact.phone}`}>
+        <span class="way__top"><Icon name="phone" /><span class="round round--dark"><Icon name="arrow-up-right" /></span></span>
+        <span class="way__label">Téléphone</span>
+        <span class="way__value">{site.contact.phoneDisplay}</span>
+        <span class="way__hint">Kanvo Studio, Cotonou, Bénin.</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap section--tight" aria-labelledby="form-title">
+    <div class="cgrid">
+      <div class="cgrid__side">
+        <h2 id="form-title">Ou par le formulaire</h2>
+        <p class="muted">Quelques informations suffisent pour préparer votre audit.</p>
+        <h3 class="next-title">Ce qui se passe ensuite</h3>
+        <ol class="next">
+          {next.map((n, i) => <li><span class="num" aria-hidden="true">{i + 1}</span><span>{n}</span></li>)}
+        </ol>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ways { display: grid; gap: 0.875rem; }
+  @media (min-width: 52rem) { .ways { grid-template-columns: 5fr 4fr 4fr; } }
+  .way { display: flex; flex-direction: column; gap: 0.375rem; padding: 1.25rem; border-radius: var(--radius-card); text-decoration: none; color: var(--color-text); min-height: 12rem; }
+  .way__top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: auto; }
+  .way__top > :global(svg) { width: 1.75rem; height: 1.75rem; color: var(--color-primary); }
+  .way__label { font-size: var(--fs-small); color: var(--color-text-muted); margin-top: 1.5rem; }
+  .way__value { font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); letter-spacing: -0.03em; line-height: 1.1; color: var(--color-primary); }
+  .way__value--sm { font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+  .way__hint { font-size: var(--fs-tag); color: var(--color-text-muted); }
+  .way--wa { background: var(--color-whatsapp); color: var(--color-text); }
+  .way--wa .way__label, .way--wa .way__hint, .way--wa .way__value, .way--wa .way__top > :global(svg) { color: #10261a; }
+  .cgrid { display: grid; gap: 2rem; }
+  @media (min-width: 60rem) { .cgrid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 3rem; align-items: start; } }
+  .cgrid__side { display: grid; gap: 0.75rem; }
+  .next-title { font-size: 1.125rem; margin-top: 1rem; }
+  .next { list-style: none; display: grid; gap: 0.875rem; }
+  .next li { display: flex; gap: 0.875rem; align-items: flex-start; font-size: var(--fs-small); }
+  .next .num { flex: none; width: 2rem; height: 2rem; font-size: 0.875rem; }
+</style>
