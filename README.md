@@ -2,7 +2,8 @@
 
 Le site de Kanvo Studio : la page d'arrivée de tous les messages de prospection. Un directeur d'école ou d'incubateur, ou un promoteur, doit comprendre en 10 secondes ce que fait Kanvo, voir les démos et écrire sur WhatsApp.
 
-- **Adresse prévue :** https://kanvostudio.com (`site.url` dans `src/site.config.ts`). C'est une vraie entreprise : les pages sont **indexées** (pas de `noindex`, sauf `/merci/` et 404).
+- **En ligne (provisoire) :** https://topelus.github.io/kanvo-studio/ (GitHub Pages, dépôt `Topelus/kanvo-studio`, publié le 2026-12-11).
+- **Adresse prévue :** https://kanvostudio.com (`site.url` dans `src/site.config.ts`), domaine pas encore acheté. C'est une vraie entreprise : les pages sont **indexées** (pas de `noindex`, sauf `/merci/` et 404).
 - **Direction artistique :** « L'étoffe », voir `design/DESIGN.md` (v2, d'après l'épingle Pinterest fournie par le porteur du projet) et `design/moodboard.md`.
 - **Technique :** Astro 7, site statique, aucun JS externe. Polices Outfit et Inter auto-hébergées.
 
@@ -42,4 +43,19 @@ node scripts/prepare-photos.mjs   # recadre la photo du tisserand (après un nou
 - Prix et conditions : `01_marque/offre.md` (validée le 2026-12-09), repris dans `src/data/offer.ts`.
 - Démos : `src/data/demos.ts` (chiffres tirés des README des démos), captures dans `src/assets/demos/`.
 - Photos : Pexels, voir `CREDITS.md`.
-- Publication : faite par la conversation QG (`04_demos/_deploy/`). Les liens internes sont des chemins absolus (`/offre/`), ce qui permet de préfixer un sous-dossier GitHub Pages.
+
+## Publication (GitHub Pages)
+
+Le code est écrit pour `https://kanvostudio.com`. L'action `.github/workflows/deploy.yml` construit le site puis lance `scripts/deploy-gh-pages.mjs`, qui préfixe les liens par `/kanvo-studio` et remplace l'origine par `https://topelus.github.io/kanvo-studio`.
+
+Republier, depuis la racine du dépôt principal, après un commit :
+
+```powershell
+git subtree split --prefix=05_portfolio -b publish-portfolio
+```
+
+```powershell
+git push https://github.com/Topelus/kanvo-studio.git publish-portfolio:main
+```
+
+**Le jour où le domaine est acheté :** ajouter `public/CNAME` (`kanvostudio.com`), retirer l'étape « Adapter au sous-chemin » du workflow, configurer le domaine dans les réglages Pages du dépôt, puis mettre à jour le lien Web3Forms.
