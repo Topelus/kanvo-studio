@@ -89,7 +89,7 @@ export const sectors: Record<'ecoles' | 'sae' | 'immo', Sector> = {
     whatsapp: 'Bonjour Kanvo Studio, je représente une structure d’accompagnement et je voudrais un audit gratuit de notre présence en ligne.',
     faq: [
       { q: 'Pouvez-vous reprendre notre site actuel ?', a: 'Oui. L’audit gratuit dit ce qui peut être gardé (contenus, domaine) et ce qui doit être refait. Le domaine reste à votre nom.' },
-      { q: 'Nos bailleurs demandent une version anglaise. Est-ce possible ?', a: 'Oui : l’option anglais (80 000 FCFA) couvre jusqu’à 5 pages, avec un sélecteur de langue. La démo Lagune Ventures est entièrement bilingue.' },
+      { q: 'Nos bailleurs demandent une version anglaise. Est-ce possible ?', a: 'Oui : l’option anglais (80 000 FCFA) couvre jusqu’à 5 pages, avec un sélecteur de langue. Le site Lagune Ventures, dans nos réalisations, est entièrement bilingue.' },
       { q: 'Comment fonctionne le partenariat pour nos entreprises ?', a: 'Vos entreprises bénéficient d’une remise sur le Pack Présence et nous animons un atelier gratuit pour vos cohortes. Les conditions exactes se discutent en rendez-vous, selon le nombre d’entreprises concernées.' },
     ],
   },

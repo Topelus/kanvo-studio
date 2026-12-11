@@ -15,9 +15,9 @@ import photoImmo from '../assets/photos/secteur-immo.jpg';
 import photoFils from '../assets/photos/contact-fils.jpg';
 
 const sectors = [
-  { route: routes.ecoles, name: 'Écoles et centres de formation', text: 'Résultats, frais en FCFA, pré-inscription en ligne : ce que les parents cherchent avant de visiter.', demo: 'Les Rôniers', photo: photoEcole, alt: 'Élèves attentifs dans une salle de classe' },
-  { route: routes.sae, name: 'Incubateurs et SAE', text: 'Appels à candidatures, startups, impact et version anglaise pour les bailleurs.', demo: 'Lagune Ventures', photo: photoIncub, alt: 'Deux personnes travaillent devant un tableau dans un espace de coworking' },
-  { route: routes.immo, name: 'Immobilier diaspora', text: 'Dossier foncier par bien, prix en FCFA et en euros, visite en visio.', demo: 'Ayi Habitat', photo: photoImmo, alt: 'Villa moderne entourée de palmiers' },
+  { route: routes.ecoles, name: 'Écoles et centres de formation', text: 'Résultats, frais en FCFA, pré-inscription en ligne : ce que les parents cherchent avant de visiter.', photo: photoEcole, alt: 'Élèves attentifs dans une salle de classe' },
+  { route: routes.sae, name: 'Incubateurs et SAE', text: 'Appels à candidatures, startups, impact et version anglaise pour les bailleurs.', photo: photoIncub, alt: 'Deux personnes travaillent devant un tableau dans un espace de coworking' },
+  { route: routes.immo, name: 'Immobilier diaspora', text: 'Dossier foncier par bien, prix en FCFA et en euros, visite en visio.', photo: photoImmo, alt: 'Villa moderne entourée de palmiers' },
 ];
 
 const audit = [
@@ -41,8 +41,8 @@ const stateLabel = { bad: 'À corriger', warn: 'À améliorer', ok: 'Bien' } as 
     </div>
     <a slot="corner" class="demo-count" href="#realisations">
       <span class="demo-count__text">
-        <strong>3 démos</strong>
-        <span>en ligne, une par secteur</span>
+        <strong>Nos réalisations</strong>
+        <span>Voir les sites en ligne</span>
       </span>
       <span class="demo-count__thumbs" aria-hidden="true">
         {demos.map((d) => (
@@ -69,7 +69,7 @@ const stateLabel = { bad: 'À corriger', warn: 'À améliorer', ok: 'Bien' } as 
 
   <!-- Secteurs : pastilles + mosaïque -->
   <section class="wrap section--tight" aria-labelledby="secteurs">
-    <h2 id="secteurs" class="visually-hidden">Trois secteurs</h2>
+    <h2 id="secteurs" class="visually-hidden">Nos secteurs</h2>
     <div class="filters">
       <ul class="pill-row">
         <li><a class="pill pill--dark" href={routes.realisations}>Tous les secteurs</a></li>
@@ -89,7 +89,6 @@ const stateLabel = { bad: 'À corriger', warn: 'À améliorer', ok: 'Bien' } as 
               <span class="round"><Icon name="arrow-up-right" /></span>
             </span>
             <span class="sector__text">{s.text}</span>
-            <span class="sector__tag">Démo : {s.demo}</span>
           </a>
         </li>
       ))}
@@ -100,22 +99,21 @@ const stateLabel = { bad: 'À corriger', warn: 'À améliorer', ok: 'Bien' } as 
   <section id="realisations" class="wrap section" aria-labelledby="real-title">
     <div class="split-head">
       <h2 id="real-title" class="display">Nos réalisations</h2>
-      <p>Trois sites complets, en ligne, chacun avec son propre style. Les entreprises sont fictives ; les sites, eux, sont réels et rapides sur téléphone.</p>
+      <p>Des sites complets, en ligne, chacun avec son propre style. Ouvrez-les sur votre téléphone : c’est là que vos visiteurs les verront.</p>
     </div>
     <ul class="demos">
       {demos.map((d) => (
         <li class="card demo">
           <div class="demo__shot" style={`--sw:${d.color}`}>
             <Image src={d.desktop} alt={d.desktopAlt} widths={[420, 640, 900]} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 50vw, 100vw" />
-            <span class="demo__chip">Démo · {d.sector}</span>
           </div>
           <div class="demo__body">
             <h3>{d.name}</h3>
-            <p class="small muted">Style « {d.archetype} » · {d.specs[1].label} {d.specs[1].value}</p>
+            <p class="small muted">{d.specs[1].label} {d.specs[1].value}</p>
           </div>
           <div class="demo__foot">
-            <a class="link-arrow small" href={`${routes.realisations}#${d.ref.toLowerCase()}`}>Ce qu’elle démontre</a>
-            <a class="round round--dark" href={d.url} target="_blank" rel="noopener" aria-label={`Ouvrir la démo ${d.name} en ligne (nouvel onglet)`}><Icon name="arrow-up-right" /></a>
+            <a class="link-arrow small" href={`${routes.realisations}#${d.ref.toLowerCase()}`}>En savoir plus</a>
+            <a class="round round--dark" href={d.url} target="_blank" rel="noopener" aria-label={`Ouvrir le site ${d.name} (nouvel onglet)`}><Icon name="arrow-up-right" /></a>
           </div>
         </li>
       ))}
@@ -242,22 +240,14 @@ const stateLabel = { bad: 'À corriger', warn: 'À améliorer', ok: 'Bien' } as 
   .sector h3 { font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem); line-height: 1.1; letter-spacing: -0.02em; max-width: 14ch; }
   .sector--wide h3 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.5rem); }
   .sector__text { font-size: var(--fs-small); max-width: 30rem; color: var(--color-on-primary); }
-  .sector__tag {
-    margin-top: auto; align-self: flex-start; padding: 0.375rem 0.875rem; border-radius: 999px;
-    font-size: var(--fs-tag); font-weight: 600; background: rgb(31 42 68 / 0.7); border: 1px solid rgb(251 248 243 / 0.25);
-  }
 
-  /* ---------- Démos ---------- */
+  /* ---------- Réalisations ---------- */
   .demos { list-style: none; display: grid; gap: 1rem; }
   @media (min-width: 40rem) { .demos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 64rem) { .demos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .demo { display: flex; flex-direction: column; padding: 0.625rem; }
   .demo__shot { position: relative; border-radius: 14px; overflow: hidden; background: var(--sw); }
   .demo__shot :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
-  .demo__chip {
-    position: absolute; left: 0.625rem; top: 0.625rem; padding: 0.3rem 0.75rem; border-radius: 999px;
-    font-size: var(--fs-tag); font-weight: 600; background: var(--color-surface); color: var(--color-primary);
-  }
   .demo__body { padding: 0.875rem 0.5rem 0.5rem; }
   .demo__body h3 { font-size: 1.25rem; }
   .demo__foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: auto; padding: 0.5rem 0.25rem 0.25rem 0.5rem; }

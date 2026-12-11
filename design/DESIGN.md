@@ -12,7 +12,7 @@ Point de départ technique : `ui-ux-pro-max` (« Motion-Driven », noir et blanc
 - **Caractère :** généreux, tactile, sûr de lui.
 - **Monde :** l'**étoffe tissée** : le métier à tisser à bandes étroites d'Afrique de l'Ouest, les fils, la matière. Comme les feuillages de l'épingle, la photo de tissage habille les grandes cartes.
 - **Moments :**
-  1. **Le héros-carte** : une grande carte arrondie remplie par la photo d'un tisserand à son métier, le mot « tissés » en très grand, une carte « 3 démos en ligne » avec les vignettes des démos, et une **encoche** en bas à droite qui accueille le bouton « Demander mon audit gratuit ».
+  1. **Le héros-carte** : une grande carte arrondie remplie par la photo d'un tisserand à son métier, le mot « tissés » en très grand, une carte « Nos réalisations » avec les vignettes des sites, et une **encoche** en bas à droite qui accueille le bouton « Demander mon audit gratuit ».
   2. **Les cartes-photos des secteurs** : une large et deux étroites, photo voilée d'indigo, titre blanc, flèche ronde, pastille « Démo : … ».
 - **Signature :** **la pastille tissée**, une petite pastille arrondie remplie d'un gros plan de fils, glissée au milieu des grandes phrases (« Chaque site est tissé [pastille] à Cotonou… »). Un seul détail, réservé aux phrases d'introduction.
 
@@ -45,7 +45,7 @@ Contrastes : identiques à la v1 (encre sur crème 16,1 : 1, indigo sur ocre 4,9
 | Axe | **Kanvo v2, « L'étoffe »** | SAE (L'affiche) | École (Le journal) | Immo (L'immersion) |
 |---|---|---|---|---|
 | **Menu** | **Rangée de pastilles** posée en haut du héros-carte : logo rond à gauche, pastilles (Accueil active en blanc, Réalisations, Secteurs, Offre, Méthode), à droite « Contact » et « Audit gratuit » en pastille sombre. Sur mobile, la rangée défile horizontalement, toujours visible | Menu plein écran | En-tête de journal | Menu caché derrière un bouton |
-| **Héros** | **Carte-photo arrondie encadrée** (pas bord à bord) : mot géant « tissés » au centre, sur-titre et phrase autour, carte « 3 démos en ligne » en bas à gauche, flèche ronde, **encoche** avec le bouton d'audit | Typographie seule | Une de journal | Vidéo plein écran bord à bord |
+| **Héros** | **Carte-photo arrondie encadrée** (pas bord à bord) : mot géant « tissés » au centre, sur-titre et phrase autour, carte « Nos réalisations » en bas à gauche, flèche ronde, **encoche** avec le bouton d'audit | Typographie seule | Une de journal | Vidéo plein écran bord à bord |
 | **Grille** | **Page encadrée** : toute la page est une feuille crème aux grands coins arrondis posée sur l'indigo. Dedans, des **mosaïques de cartes** (une large + deux étroites, puis 2 + 1) | Pleine largeur + bento | Colonnes de magazine | Pleine largeur + galerie horizontale |
 | **Clair / sombre** | **Clair** (crème) avec des **cartes-photos sombres** et le cadre indigo autour | Alternance d'aplats | Clair | Sombre |
 | **Images** | **Photos dans des cartes arrondies**, voilées d'indigo, texte blanc dessus ; captures des démos dans des cartes blanches ; la pastille tissée | Duotone | Tirages légendés | Bord à bord |
@@ -57,7 +57,7 @@ Contrastes : identiques à la v1 (encre sur crème 16,1 : 1, indigo sur ocre 4,9
 
 ### Accueil, de haut en bas (calqué sur le rythme de l'épingle)
 
-1. **Héros-carte** (photo : tisserand de kente à Accra, Pexels) : pastilles du menu en haut ; sur-titre « Des sites web » ; mot géant « tissés » ; phrase « sur mesure pour les écoles, les incubateurs et les promoteurs du Bénin. Rapides sur téléphone, joignables sur WhatsApp, trouvables sur Google. » ; carte « 3 démos en ligne » avec les 3 vignettes ; flèche ronde vers le bas ; encoche avec « Demander mon audit gratuit ».
+1. **Héros-carte** (photo : tisserand de kente à Accra, Pexels) : pastilles du menu en haut ; sur-titre « Des sites web » ; mot géant « tissés » ; phrase « sur mesure pour les écoles, les incubateurs et les promoteurs du Bénin. Rapides sur téléphone, joignables sur WhatsApp, trouvables sur Google. » ; carte « Nos réalisations » avec les vignettes des sites ; flèche ronde vers le bas ; encoche avec « Demander mon audit gratuit ».
 2. **Bande d'introduction** : à gauche « Pour les entreprises qui comptent » ; au centre une vignette de démo avec flèche ronde ; à droite la grande phrase avec la **pastille tissée** : « Chaque site est tissé [pastille] à Cotonou, pour s'ouvrir vite même en 3G. »
 3. **Pastilles de filtre** (Tous, Écoles, Incubateurs, Immobilier) + « Voir tout », puis la **mosaïque des secteurs** : une carte large (Écoles) et deux étroites (Incubateurs, Immobilier), chacune avec sa photo, son titre, une phrase, la flèche ronde et la pastille « Démo : Les Rôniers ».
 4. **« Nos réalisations »** en très grand à gauche, un paragraphe à droite ; 3 cartes blanches de démo (capture, nom, secteur, « Lighthouse 99 », flèche ronde vers le site en ligne). Mention « entreprises fictives ».

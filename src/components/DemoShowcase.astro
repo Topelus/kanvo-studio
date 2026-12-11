@@ -1,15 +1,16 @@
 ---
 /**
- * Grande carte d'une démo : captures ordinateur et téléphone, ce qu'elle démontre, lien vers le site en ligne.
+ * Grande carte d'une réalisation : captures ordinateur et téléphone, points forts, lien vers le site en ligne.
+ * Volontairement sans étiquette de secteur ni mention « démo » (choix du porteur du projet, 2026-12-11) :
+ * la seule mention honnête est la note en bas de /realisations/, et le bandeau des sites eux-mêmes.
  * Utilisée sur /realisations/ (les 3) et sur chaque page secteur (une seule).
  */
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { routes } from '../i18n/ui';
 import type { Demo } from '../data/demos';
 
-interface Props { demo: Demo; headingLevel?: 'h2' | 'h3'; showSectorLink?: boolean }
-const { demo: d, headingLevel = 'h2', showSectorLink = false } = Astro.props;
+interface Props { demo: Demo; headingLevel?: 'h2' | 'h3' }
+const { demo: d, headingLevel = 'h2' } = Astro.props;
 const H = headingLevel;
 ---
 <article class="show card" id={d.ref.toLowerCase()} style={`--sw:${d.color};--si:${d.ink}`}>
@@ -18,10 +19,9 @@ const H = headingLevel;
     <Image class="show__phone" src={d.mobile} alt={d.mobileAlt} widths={[160, 240]} sizes="(min-width: 64rem) 9rem, 7rem" />
   </div>
   <div class="show__body">
-    <p class="show__chips"><span class="chip">Démo · {d.sector}</span> <span class="chip">Style « {d.archetype} »</span></p>
     <H class="show__title">{d.name}</H>
     <p class="show__pitch">{d.pitch}</p>
-    <p class="show__label">Ce qu’elle démontre</p>
+    <p class="show__label">Points forts</p>
     <ul class="ticks small">
       {d.demonstrates.map((x) => <li>{x}</li>)}
     </ul>
@@ -30,9 +30,7 @@ const H = headingLevel;
     </dl>
     <div class="pill-row">
       <a class="pill pill--dark" href={d.url} target="_blank" rel="noopener">Voir le site en ligne <Icon name="arrow-up-right" /></a>
-      {showSectorLink && <a class="pill pill--light" href={routes[d.sectorRoute]}>Le secteur</a>}
     </div>
-    <p class="show__note">Entreprise fictive, site réel.</p>
   </div>
 </article>
 
@@ -54,7 +52,6 @@ const H = headingLevel;
     border-radius: 16px; border: 4px solid #111; box-shadow: var(--shadow-soft);
   }
   .show__body { padding: clamp(1rem, 0.6rem + 1.5vw, 2rem); display: flex; flex-direction: column; gap: 0.875rem; }
-  .show__chips { display: flex; flex-wrap: wrap; gap: 0.375rem; }
   .show__title { font-size: var(--fs-h2); }
   .show__pitch { color: var(--color-text-muted); }
   .show__label { font-family: var(--font-heading); font-weight: 600; color: var(--color-primary); margin-top: 0.25rem; }
